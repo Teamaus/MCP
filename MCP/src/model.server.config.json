@@ -1,0 +1,4 @@
+{
+	"base_url":"http://localhost:11343/api",
+	"model":"gemma3:27b"
+}
