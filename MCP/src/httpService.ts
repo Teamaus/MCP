@@ -33,17 +33,3 @@ export class HttpService{
   });
 	}
 }
-// ---------- USE IT ----------
-async function main() {
-  const url = "https://jsonplaceholder.typicode.com/posts";
-  const httpService = new HttpService()
-  const response = await httpService.post(url, {
-    title: "Hello",
-    body: "World",
-    userId: 999,
-  },{"contnt-type":"application/json"});
-
-  console.log("Server response:", response);
-}
-
-main();

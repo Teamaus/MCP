@@ -1,23 +1,24 @@
 import { ModelConfiguration, ModelMetaData } from "./contracts/model-meta-data";
 import { MCPServerEngine } from "./MCPServerEngine";
+import * as fs from 'fs'
+import * as path from 'path'
+
 
 export class MCPClientEngine{
-	serverEngine?: MCPServerEngine
+	configuration:{[key:string]:any} = {}
 	constructor(){
+			const data = fs.readFileSync("./configuration/configuration.json","utf8")
+			this.configuration = JSON.parse(data)
 
 	}
-	async init(modelMetaData:ModelMetaData,modelConfiguration:ModelConfiguration){
-		this.serverEngine = new MCPServerEngine(modelMetaData,modelConfiguration)
-		return await  this.serverEngine.init() 
+	async configure(modelConfiguration:ModelConfiguration){
+		const serverEngine = new MCPServerEngine()
+		return await serverEngine.configure(modelConfiguration) 
 	}
-	async prompt(clientPrompt:string):Promise<any>{
-		if (this.serverEngine)
-		{
-			const filteredApi = await this.serverEngine.prompt(clientPrompt)
-			const apiResponse = await this.serverEngine.run(filteredApi)
-			return  await this.serverEngine.prompt(apiResponse)
-		}
-		throw new Error("Server Engine not defined")
-
+	async prompt(modelName:string,clientPrompt:string):Promise<any>{
+		const serverEngine  =  new MCPServerEngine()
+		const filteredApi = await serverEngine.prompt(clientPrompt,modelName)
+		const apiResponse = await serverEngine.run(filteredApi)
+		return  await serverEngine.prompt(apiResponse,modelName)
 	}
 }

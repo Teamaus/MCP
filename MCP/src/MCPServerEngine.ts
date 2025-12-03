@@ -9,18 +9,16 @@ import { HttpService } from './httpService';
 export class MCPServerEngine{
 	httpService = new HttpService()
 	ollamaService = new OllamaService(this.httpService)  
-	constructor(private modelMetaData:ModelMetaData,private modelConfiguration:ModelConfiguration)
+	async configure(modelConfiguration:ModelConfiguration):Promise<any>
 	{
-	}
-	async init():Promise<any>
-	{
-		await this.ollamaService.create(this.modelConfiguration)
+		await this.ollamaService.create(modelConfiguration)
 	}
 	async run(api:ApiMetaData):Promise<any>{
 		await this.httpService.post(api.url,api.params,{"Content-Type":"application/json"})
 	}
-	async prompt(clientPrompt:string)
+	async prompt(modelName:string,clientPrompt:string)
 	{
-		return await this.ollamaService.generate(clientPrompt,this.modelMetaData.name)
+		return await this.ollamaService.generate(clientPrompt,modelName)
 	}
+	
 }

@@ -12,7 +12,6 @@ export interface ModelMetaData{
 
 }
 export interface ModelConfiguration{
-	name:string,
 	model:string,
 	from:string,
 	system:string 
