@@ -13,6 +13,6 @@ export interface ModelMetaData{
 }
 export interface ModelConfiguration{
 	model:string,
-	from:string,
+	from:string, // ollama model. 
 	system:string 
 }

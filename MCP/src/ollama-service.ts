@@ -10,18 +10,22 @@ export class OllamaService{
 
 	async create(modelConfiguration:ModelConfiguration):Promise<any>
 	{
+
 		const url = this.modelServerConfiguration.configuration.base_url+"/create"
+		console.log("URL...>>>",url)
+		modelConfiguration.system = JSON.stringify(modelConfiguration.system)
 		return await this.httpService.post(url,modelConfiguration,{"content-type":"application/json"})
 	}
 
 	async generate(prompt:string,model:string):Promise<any>
 	{
 		const url = this.modelServerConfiguration.configuration.base_url+"/generate"
-		return await this.httpService.post(url,{prompt,model}
+		console.log("URL:===>>",url)
+		const stream = false
+		return await this.httpService.post(url,{prompt,model,stream}
 				,{"content-type":"application/json"})
 	}
 
 	
-
 
 }

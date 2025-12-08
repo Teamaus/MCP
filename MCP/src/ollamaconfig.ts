@@ -2,7 +2,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 export const configuration = {
-	base_url:"http://localhost:11434/api",
+	base_url:"http://127.0.0.1:11434/api",
 	model:"gemma3:27b"
 }
 

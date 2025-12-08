@@ -1,0 +1,42 @@
+{
+  model: {
+    filter_api_2: { from: 'gemma3:27b', system: [Object] },
+    get_answer: { from: 'gemma3:27b', system: [Object] }
+  },
+  api: [
+    {
+      name: 'getCustomerProfile',
+      method: 'POST',
+      url: 'http://localhost:3000/crm/api/getCustomerProfile'
+    },
+    {
+      name: 'getCustomerLoans',
+      method: 'POST',
+      url: 'http://localhost:3001/shoham/api/getCustomerLoans'
+    },
+    {
+      name: 'getRates',
+      method: 'POST',
+      url: 'http://localhost:3001/shoham/api/getRates'
+    },
+    {
+      name: 'getTransactions',
+      method: 'POST',
+      url: 'http://localhost:3001/shoham/api/getTransactions'
+    },
+    {
+      name: 'getMadad',
+      method: 'POST',
+      url: 'http://localhost:3001/shoham/api/getMadad'
+    }
+  ]
+}
+URL:===>> http://127.0.0.1:11434/api/generate
+POST: {
+  hostname: '127.0.0.1',
+  port: '11434',
+  path: '/api/generate',
+  method: 'POST',
+  headers: { 'Content-Length': 93, 'content-type': 'application/json' }
+} {"prompt":"לקוח 8888 לא מצליח להתחבר","model":"filter_api_2","stream":false}
+RET IS: [ { name: 'getCustomerProfile', params: { customerID: '8888' } } ]
