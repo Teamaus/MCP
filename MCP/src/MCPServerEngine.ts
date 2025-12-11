@@ -16,14 +16,9 @@ export class MCPServerEngine{
 	}
 	async run(api_arr:ApiMetaData[]):Promise<any>{
 		let result:{response:any[]} = {response:[]} 
-		api_arr.forEach(async (api)=>
-			{
-				const ret = await this.httpService.post(api.url,api.params,{"Content-Type":"application/json"})	
-				result.response.push(ret)
-			}
-
-		)
-		return result
+		const promisses = api_arr.map(api=>this.httpService.post(api.url,api.params,{"Content-Type":"application/json"}))
+		const responses = await Promise.all(promisses)
+		return {responses}
 	}
 	async prompt(modelName:string,clientPrompt:string)
 	{
