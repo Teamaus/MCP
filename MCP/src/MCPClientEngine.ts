@@ -20,9 +20,14 @@ export class MCPClientEngine{
 		const serverEngine  =  new MCPServerEngine()
 		const filteredApi = await serverEngine.prompt(apiModelName,clientPrompt)
 		const apiCalls = filteredApi.map((fapi:any)=>{return {...this.configuration["api"].find((api:any)=>fapi.name==api.name),params:fapi.params}})
-		console.log("APICalls:",apiCalls)
-		//const apiResponse = await serverEngine.run(filteredApi)
-		return filteredApi
+		console.log("APICalls:",apiCalls[0])
+		const apiResponse = await serverEngine.run_chain(apiCalls )
+		console.log("API RESPONSE",apiResponse.length,apiResponse[0])
+		
+		const responsePrompt = apiResponse.reduce((resp,acc)=>acc+resp.response,"")
+		
+		const final_answer = await serverEngine.prompt("final_answer",`${clientPrompt} <response>${responsePrompt}</response>`)
+		return final_answer
 		
 	}
 }

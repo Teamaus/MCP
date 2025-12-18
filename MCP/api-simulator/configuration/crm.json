@@ -1,0 +1,8 @@
+{
+	"crm/api/getCustomerProfile":{
+		"data":"<customer customer_id='1234'><first_name>A</first_name><last_name>Z</last_name><national_id>022124523</national_id>></customer>"
+	},
+	"B":{
+		"data":"<loans><loan id='1' type='madad'>100000</loan><loan> id='2' type='ribit' rate='1.5'>50000</loan></loans>"
+	}
+}
