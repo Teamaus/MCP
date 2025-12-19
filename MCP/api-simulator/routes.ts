@@ -5,8 +5,12 @@ export class RouteGenerator
 {
 	configuration:{[key:string]:any}
 	app=express()
-	constructor(private port:number,routeConfigPath:string){
-		const data = fs.readFileSync(`./configuration/${routeConfigPath}`,"utf8")
+	constructor(private port:number,private routeConfigPath:string){
+		const data = fs.readFileSync(`./configuration/${this.routeConfigPath}`,"utf8")
+		this.configuration = JSON.parse(data)
+	}
+	loadData(){
+		const data = fs.readFileSync(`./configuration/${this.routeConfigPath}`,"utf8")
 		this.configuration = JSON.parse(data)
 	}
 	generateSingleRoute(route:string){
@@ -27,8 +31,9 @@ export class RouteGenerator
 		this.app.use(cors())
 		
 		this.app.get("/",(req: Request, res: Response) => {
-				
+
 			const resp = "Hello API simulator Server"
+			this.loadData()
 			res.send(resp);
 		});
 		

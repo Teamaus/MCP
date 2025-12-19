@@ -1,8 +1,9 @@
 {
 	"shoham/api/getCustomerLoans":{
-		"data":	"<loans customer_id='1234'><loan id='1' type='madad'>100000</loan><loan> id='2' type='ribit' rate='1.5'>50000</loan></loans>"
+		"data":	"<loans customer_id='1234'><loan id='1' type='madad'>100000</loan><loan> id='2' type='ribit' rate='1.5'>37000</loan></loans>"
+
 	},
-	"B1":{
-		"data":"<co><a>1</a><b>-2</b><c>4</c></co>"
+	"shoham/api/getTransactions":{
+		"data":"<transactions customer_id='1234'><transaction date='202512'>2100</transaction><transaction date='202512' comment='comission'>100</transaction><transaction date='202511'>2100</transaction></transactions>"
 	}
 }

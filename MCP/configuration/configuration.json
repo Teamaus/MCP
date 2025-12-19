@@ -13,7 +13,7 @@
 				"api_list":[{"name":"getCustomerProfile","params":{"national_id":"string","description":"   מקבל את מספר הזהות ומחזיר נתוהים כולל מספר לקוח נתוני הזדדהות לקוח "}}
 							,{"name":"getCustomerLoans","params":{"customer_id":"string","description":"פירטי ההלוואות בתיק במידה והריבית משתנה לא כתוב הריבית של ההלואה "}}
 							,{"name":"getRates","params":{"startDate":"Date","endDate":"Date","description":"שערי ריבית להלוואות הלקוח בריבית משתנה: הסכום החודשי שהלקוח משלם נקבע בין היתר לפי הריבית. כל שינוי בריבית (גובה, סוג, מסלול, הצמדה) עלול לשנות את הסכום שהלקוח משלם בפועל.  "}}
-							,{"name":"getTransactions","params":{"customerID":"string","startDate":"Date","endDate":"Date","description":"תנועות בחשבון   "}}
+							,{"name":"getCustomerTransactions","params":{"customer_id":"string","startDate":"Date","endDate":"Date","description":"חיובי/החזרי  הלקוח בין תאריכים    "}}
 							,{"name":"getMadad","params":{"startDate":"Date","endDate":"Date","description":"שערי מדדים  להלוואות צמודות מדד:הסכום החודשי שלקוח משלם נקבע בין היתר על-ידי שערי המדד באותו חודש  "}}]
 							
 			}
@@ -52,11 +52,11 @@
 				"description": 		
 					"You are an assistant system for a mortgage call center agent ",
 				"instruction":
-					["You receive a question or request in hebrew and a JSON or XML. You need to caculate or extract the data that answers th prompt question.",
-					"Dont add explanation only answer can be sentence or number ",
+					["You receive a question or request in hebrew and a JSON or XML. You need to caculate or extract the data that answers the prompt question.",
+					"Dont add explanation only answer can be sentence or number unless the prompt asks explanation ",
 					"If you have more then one answer print all answers",
-					"Return answew in the following format {final_answer:string} where the value of the answer is your answer (or answers if many multiple answers)",
-					"If no answer then return {'final_answer':'___noanswer'}"]
+					"Return answew in the following format {\"final_answer\":\"....\"} where the value of the answer is your answer (or answers if many multiple answers)",
+					"If no answer then return {\"final_answer\":\"___noanswer\"}"]
 					
 
 				
@@ -66,9 +66,9 @@
 	"api":
 			[{"name":"getCustomerProfile","method":"POST","url":"http://localhost:3000/crm/api/getCustomerProfile"}
 			,{"name":"getCustomerLoans","method":"POST","url":"http://localhost:3001/shoham/api/getCustomerLoans"}
-			,{"name":"getRates","method":"POST","url":"http://localhost:3001/shoham/api/getRates"}
-			,{"name":"getTransactions","method":"POST","url":"http://localhost:3001/shoham/api/getTransactions"}
-			,{"name":"getMadad","method":"POST","url":"http://localhost:3001/shoham/api/getMadad"}
+			,{"name":"getRates","method":"POST","url":"http://localhost:3002/generic/api/getRates"}
+			,{"name":"getCustomerTransactions","method":"POST","url":"http://localhost:3001/shoham/api/getTransactions"}
+			,{"name":"getMadad","method":"POST","url":"http://localhost:3002/generic/api/getMadad"}
 			]
 	
 							
