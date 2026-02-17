@@ -1,0 +1,140 @@
+CREATE FIELD_1: { CaseID: { entity: 'Case', field: 'CaseID' } }
+CREATE FIELD : { entity: 'Case', field: 'CaseID' }
+CREATE FIELD_1: { Products: { entity: 'Product', field: 'ProductID', isArray: true } }
+CREATE FIELD : { entity: 'Product', field: 'ProductID', isArray: true }
+CREATE FIELD_1: { CustomerID: { entity: 'Customer', field: 'CustomerID' } }
+CREATE FIELD : { entity: 'Customer', field: 'CustomerID' }
+CREATE FIELD_1: { Cases: { entity: 'Case', field: 'CaseID' } }
+CREATE FIELD : { entity: 'Case', field: 'CaseID' }
+CREATE FIELD_1: { CaseID: { entity: 'Case', field: 'CaseID' } }
+CREATE FIELD : { entity: 'Case', field: 'CaseID' }
+CREATE FIELD_1: { Customer: { entity: 'Customer', field: 'CustomerID' } }
+CREATE FIELD : { entity: 'Customer', field: 'CustomerID' }
+CREATE FIELD_1: { ProductID: { entity: 'Product', field: 'ProductID' } }
+CREATE FIELD : { entity: 'Product', field: 'ProductID' }
+CREATE FIELD_1: {
+  Product: { entity: 'Product', field: 'ProductID' },
+  ProductDetails: { entity: 'Product', field: 'ProductDetaild' }
+}
+CREATE FIELD : { entity: 'Product', field: 'ProductID' }
+CREATE FIELD_1: {
+  Product: { entity: 'Product', field: 'ProductID' },
+  ProductDetails: { entity: 'Product', field: 'ProductDetaild' }
+}
+CREATE FIELD : { entity: 'Product', field: 'ProductDetaild' }
+APIS: [{"api_name":"listOf_Product","url":"/api/shoham/case","in_schema":{"CaseID":{"entity":"Case","field":"CaseID","type":"entity_field","isArray":false}},"out_schema":{"Products":{"entity":"Product","field":"ProductID","isArray":true,"type":"entity_field"}}},{"api_name":"listOf_Customer_Cases","url":"/api/shoham/customer","in_schema":{"CustomerID":{"entity":"Customer","field":"CustomerID","type":"entity_field","isArray":false}},"out_schema":{"Cases":{"entity":"Case","field":"CaseID","type":"entity_field","isArray":false}}},{"api_name":"listOf_Cases_Customers","url":"/api/shoham/case","in_schema":{"CaseID":{"entity":"Case","field":"CaseID","type":"entity_field","isArray":false}},"out_schema":{"Customer":{"entity":"Customer","field":"CustomerID","type":"entity_field","isArray":false}}},{"api_name":"get_Product","url":"/api/shoham/product","in_schema":{"ProductID":{"entity":"Product","field":"ProductID","type":"entity_field","isArray":false}},"out_schema":{"Product":{"entity":"Product","field":"ProductID","type":"entity_field","isArray":false},"ProductDetails":{"entity":"Product","field":"ProductDetaild","type":"entity_field","isArray":false}}}]
+API is: {
+  api_name: 'listOf_Product',
+  url: 'http://127.0.0.1:3003/api/shoham/case',
+  in_schema: {
+    CaseID: {
+      entity: 'Case',
+      field: 'CaseID',
+      type: 'entity_field',
+      isArray: false
+    }
+  },
+  out_schema: {
+    Products: {
+      entity: 'Product',
+      field: 'ProductID',
+      isArray: true,
+      type: 'entity_field'
+    }
+  }
+} {
+  api_name: 'get_Product',
+  url: 'http://127.0.0.1:3003/api/shoham/product',
+  in_schema: {
+    ProductID: {
+      entity: 'Product',
+      field: 'ProductID',
+      type: 'entity_field',
+      isArray: false
+    }
+  },
+  out_schema: {
+    Product: {
+      entity: 'Product',
+      field: 'ProductID',
+      type: 'entity_field',
+      isArray: false
+    },
+    ProductDetails: {
+      entity: 'Product',
+      field: 'ProductDetaild',
+      type: 'entity_field',
+      isArray: false
+    }
+  }
+}
+URL: http://127.0.0.1:3003/api/shoham/case
+POST: {
+  hostname: '127.0.0.1',
+  port: '3003',
+  path: '/api/shoham/case',
+  method: 'POST',
+  headers: { 'Content-Length': 18, 'content-type': 'application/json' }
+} {"CaseID":"K1012"} http:
+MAP_PARAMS: { ProductID: 'Products' }
+RSPONSE...: {
+  response: {
+    CaseID: 'K1012',
+    Customers: [ 'C0011', 'C0012' ],
+    Products: [ 'P510126', 'P510127' ],
+    Insurances: [ 'I90009' ]
+  }
+} object
+getValue KEY: Products
+OBJ IS: {
+  response: {
+    CaseID: 'K1012',
+    Customers: [ 'C0011', 'C0012' ],
+    Products: [ 'P510126', 'P510127' ],
+    Insurances: [ 'I90009' ]
+  }
+}
+K response
+getValue KEY: Products
+KEY=>>> ProductID {
+  Products: {
+    entity: 'Product',
+    field: 'ProductID',
+    isArray: true,
+    type: 'entity_field'
+  }
+}
+URL: http://127.0.0.1:3003/api/shoham/product
+POST: {
+  hostname: '127.0.0.1',
+  port: '3003',
+  path: '/api/shoham/product',
+  method: 'POST',
+  headers: { 'Content-Length': 23, 'content-type': 'application/json' }
+} {"ProductID":"P510126"} http:
+URL: http://127.0.0.1:3003/api/shoham/product
+POST: {
+  hostname: '127.0.0.1',
+  port: '3003',
+  path: '/api/shoham/product',
+  method: 'POST',
+  headers: { 'Content-Length': 23, 'content-type': 'application/json' }
+} {"ProductID":"P510127"} http:
+RESP: [
+  {
+    response: {
+      ProductID: 'P510126',
+      type: 'Ribit',
+      Amount: 900000,
+      CaseID: 'K1012'
+    }
+  },
+  {
+    response: {
+      ProductID: 'P510127',
+      type: 'Madad',
+      Amount: 200000,
+      CaseID: 'K1012'
+    }
+  }
+]

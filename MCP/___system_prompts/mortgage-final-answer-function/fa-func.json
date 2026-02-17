@@ -1,0 +1,7 @@
+{
+	"analyze_effect":{"input_params":["..."],"effected_params":["..."],"possible-parameters":["interest","cpi","payment"]},
+	"explain_effect":{"input_params":["..."],"effected_params":["..."],"possible-parameters":["interest","cpi","payment"]},
+	"analyze_change":{"data":["..."],"possible-parameters":["interest","cpi","payment","payoff-day","charigng-date"]},
+	"explain_change":{"data":["..."],"possible-parameters":["interest","cpi","payment","payoff-day","charigng-date"]}
+	
+}

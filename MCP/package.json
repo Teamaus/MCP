@@ -12,14 +12,22 @@
   "license": "ISC",
   "dependencies": {
     "@types/cors": "^2.8.19",
+    "@types/readline-sync": "^1.4.8",
     "cors": "^2.8.5",
     "express": "^5.1.0",
-    "reflect-metadata": "^0.2.2"
+    "http-server": "^14.1.1",
+    "prompt-sync": "^4.2.0",
+    "readline-sync": "^1.4.10",
+    "reflect-metadata": "^0.2.2",
+    "xmldom": "^0.6.0",
+    "xpath": "^0.0.34"
   },
   "files": [
     "dist"
   ],
   "devDependencies": {
-    "@types/express": "^5.0.5"
+    "@types/express": "^5.0.5",
+    "@types/prompt-sync": "^4.2.3",
+    "@types/xmldom": "^0.1.34"
   }
 }

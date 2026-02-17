@@ -1,0 +1,68 @@
+{
+"shoham/api/getCustomerLoans":{
+		"data":	{
+				  "customer_id": "1234",
+  				  "fields": [
+    				{
+      				"record_id": 1,
+      				"name": "loan_id",
+      				"value": "1"
+    				},
+						{
+						"record_id": 1,
+						"name": "type",
+						"value": "madad"
+						},
+						{
+						"record_id": 1,
+						"name": "amount",
+						"value": 100000
+						},
+
+						{
+						"record_id": 2,
+						"name": "loan_id",
+						"value": "2"
+						},
+						{
+						"record_id": 2,
+						"name": "type",
+						"value": "ribit"
+						},
+						{
+						"record_id": 2,
+						"name": "rate",
+						"value": 1.5
+						},
+						{
+						"record_id": 2,
+						"name": "amount",
+						"value": 37000
+						}
+					]
+			}
+
+
+		},
+	"shoham/api/getTransactions":{
+		"data":{
+			"customer_id": "1234",
+			"transactions": [
+				{
+				"date": "202512",
+				"amount": 2100
+				},
+				{
+				"date": "202512",
+				"amount": 100,
+				"comment": "comission"
+				},
+				{
+				"date": "202511",
+				"amount": 2100
+				}
+			]
+			}
+
+	}
+}

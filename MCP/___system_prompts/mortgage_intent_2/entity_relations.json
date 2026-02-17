@@ -1,0 +1,9 @@
+[
+	{"type":"one-to-many","from":"Case","to":"Product","pk":"Case_ID","fk":"Case_ID"}
+	,{"type":"many-to-many","entities":["Customer","Case"],"link_entity":"Customers_Cases"}
+	,{"type":"many-to-many","entities":["Asset","Case"],"link_entity":"Assests_Cases"}
+	,{"type":"one-to-many","from":"Product","to":"Payment","pk":"Product_ID","fk":"Product_ID"}
+	,{"type":"one-to-many","from":"Case","to":"Insurance","pk":"InsuranceID","fk":"CaseID"}
+	
+
+]

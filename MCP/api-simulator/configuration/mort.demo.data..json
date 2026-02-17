@@ -1,0 +1,272 @@
+{
+  "Customer": [
+    { "CustomerID": "C0001", "Name": "לקוח 01", "Cases": ["K1001", "K1002"] },
+    { "CustomerID": "C0002", "Name": "לקוח 02", "Cases": ["K1002", "K1003"] },
+    { "CustomerID": "C0003", "Name": "לקוח 03", "Cases": ["K1003"] },
+    { "CustomerID": "C0004", "Name": "לקוח 04", "Cases": ["K1004", "K1005"] },
+    { "CustomerID": "C0005", "Name": "לקוח 05", "Cases": ["K1005"] },
+
+    { "CustomerID": "C0006", "Name": "לקוח 06", "Cases": ["K1006", "K1007"] },
+    { "CustomerID": "C0007", "Name": "לקוח 07", "Cases": ["K1007"] },
+    { "CustomerID": "C0008", "Name": "לקוח 08", "Cases": ["K1008", "K1009"] },
+    { "CustomerID": "C0009", "Name": "לקוח 09", "Cases": ["K1009"] },
+    { "CustomerID": "C0010", "Name": "לקוח 10", "Cases": ["K1010"] },
+
+    { "CustomerID": "C0011", "Name": "לקוח 11", "Cases": ["K1011", "K1012"] },
+    { "CustomerID": "C0012", "Name": "לקוח 12", "Cases": ["K1012"] },
+    { "CustomerID": "C0013", "Name": "לקוח 13", "Cases": ["K1013"] },
+    { "CustomerID": "C0014", "Name": "לקוח 14", "Cases": ["K1014", "K1015"] },
+    { "CustomerID": "C0015", "Name": "לקוח 15", "Cases": ["K1015"] },
+
+    { "CustomerID": "C0016", "Name": "לקוח 16", "Cases": ["K1016", "K1017"] },
+    { "CustomerID": "C0017", "Name": "לקוח 17", "Cases": ["K1017"] },
+    { "CustomerID": "C0018", "Name": "לקוח 18", "Cases": ["K1018"] },
+    { "CustomerID": "C0019", "Name": "לקוח 19", "Cases": ["K1019", "K1020"] },
+    { "CustomerID": "C0020", "Name": "לקוח 20", "Cases": ["K1020"] },
+
+    { "CustomerID": "C0021", "Name": "לקוח 21", "Cases": ["K1021", "K1022"] },
+    { "CustomerID": "C0022", "Name": "לקוח 22", "Cases": ["K1022"] },
+    { "CustomerID": "C0023", "Name": "לקוח 23", "Cases": ["K1023"] },
+    { "CustomerID": "C0024", "Name": "לקוח 24", "Cases": ["K1024", "K1025"] },
+    { "CustomerID": "C0025", "Name": "לקוח 25", "Cases": ["K1025"] },
+
+    { "CustomerID": "C0026", "Name": "לקוח 26", "Cases": ["K1026"] },
+    { "CustomerID": "C0027", "Name": "לקוח 27", "Cases": ["K1027", "K1028"] },
+    { "CustomerID": "C0028", "Name": "לקוח 28", "Cases": ["K1028"] },
+    { "CustomerID": "C0029", "Name": "לקוח 29", "Cases": ["K1029"] },
+    { "CustomerID": "C0030", "Name": "לקוח 30", "Cases": ["K1030"] }
+  ],
+
+  "Case": [
+    {
+      "CaseID": "K1001",
+      "Customers": ["C0001"],
+      "Product": [
+        { "ProductID": "447654", "type": "Madad", "Amount": 1000000 }
+      ]
+    },
+    {
+      "CaseID": "K1002",
+      "Customers": ["C0001", "C0002"],
+      "Product": [
+        { "ProductID": "323567", "type": "Ribit", "Amount": 1000000 },
+        { "ProductID": "510112", "type": "Madad", "Amount": 750000 }
+      ]
+    },
+    {
+      "CaseID": "K1003",
+      "Customers": ["C0002", "C0003"],
+      "Product": [
+        { "ProductID": "510113", "type": "Agach", "Amount": 400000 }
+      ]
+    },
+    {
+      "CaseID": "K1004",
+      "Customers": ["C0004"],
+      "Product": [
+        { "ProductID": "510114", "type": "Ribit", "Amount": 250000 },
+        { "ProductID": "510115", "type": "Agach", "Amount": 300000 }
+      ]
+    },
+    {
+      "CaseID": "K1005",
+      "Customers": ["C0004", "C0005"],
+      "Product": [
+        { "ProductID": "510116", "type": "Madad", "Amount": 1200000 }
+      ]
+    },
+
+    {
+      "CaseID": "K1006",
+      "Customers": ["C0006"],
+      "Product": [
+        { "ProductID": "510117", "type": "Agach", "Amount": 950000 },
+        { "ProductID": "510118", "type": "Ribit", "Amount": 200000 }
+      ]
+    },
+    {
+      "CaseID": "K1007",
+      "Customers": ["C0006", "C0007"],
+      "Product": [
+        { "ProductID": "510119", "type": "Madad", "Amount": 600000 },
+        { "ProductID": "510120", "type": "Ribit", "Amount": 600000 },
+        { "ProductID": "510121", "type": "Agach", "Amount": 150000 }
+      ]
+    },
+    {
+      "CaseID": "K1008",
+      "Customers": ["C0008"],
+      "Product": [
+        { "ProductID": "510122", "type": "Ribit", "Amount": 500000 }
+      ]
+    },
+    {
+      "CaseID": "K1009",
+      "Customers": ["C0008", "C0009"],
+      "Product": [
+        { "ProductID": "510123", "type": "Madad", "Amount": 820000 },
+        { "ProductID": "510124", "type": "Agach", "Amount": 180000 }
+      ]
+    },
+    {
+      "CaseID": "K1010",
+      "Customers": ["C0010"],
+      "Product": [
+        { "ProductID": "510125", "type": "Madad", "Amount": 300000 }
+      ]
+    },
+
+    {
+      "CaseID": "K1011",
+      "Customers": ["C0011"],
+      "Product": [
+        { "ProductID": "510126", "type": "Agach", "Amount": 700000 }
+      ]
+    },
+    {
+      "CaseID": "K1012",
+      "Customers": ["C0011", "C0012"],
+      "Product": [
+        { "ProductID": "510127", "type": "Ribit", "Amount": 900000 },
+        { "ProductID": "510128", "type": "Madad", "Amount": 200000 }
+      ]
+    },
+    {
+      "CaseID": "K1013",
+      "Customers": ["C0013"],
+      "Product": [
+        { "ProductID": "510129", "type": "Madad", "Amount": 1100000 }
+      ]
+    },
+    {
+      "CaseID": "K1014",
+      "Customers": ["C0014"],
+      "Product": [
+        { "ProductID": "510130", "type": "Ribit", "Amount": 350000 }
+      ]
+    },
+    {
+      "CaseID": "K1015",
+      "Customers": ["C0014", "C0015"],
+      "Product": [
+        { "ProductID": "510131", "type": "Agach", "Amount": 500000 },
+        { "ProductID": "510132", "type": "Madad", "Amount": 500000 }
+      ]
+    },
+
+    {
+      "CaseID": "K1016",
+      "Customers": ["C0016"],
+      "Product": [
+        { "ProductID": "510133", "type": "Madad", "Amount": 650000 }
+      ]
+    },
+    {
+      "CaseID": "K1017",
+      "Customers": ["C0016", "C0017"],
+      "Product": [
+        { "ProductID": "510134", "type": "Ribit", "Amount": 450000 },
+        { "ProductID": "510135", "type": "Agach", "Amount": 120000 }
+      ]
+    },
+    {
+      "CaseID": "K1018",
+      "Customers": ["C0018"],
+      "Product": [
+        { "ProductID": "510136", "type": "Agach", "Amount": 980000 }
+      ]
+    },
+    {
+      "CaseID": "K1019",
+      "Customers": ["C0019"],
+      "Product": [
+        { "ProductID": "510137", "type": "Ribit", "Amount": 200000 },
+        { "ProductID": "510138", "type": "Madad", "Amount": 800000 }
+      ]
+    },
+    {
+      "CaseID": "K1020",
+      "Customers": ["C0019", "C0020"],
+      "Product": [
+        { "ProductID": "510139", "type": "Agach", "Amount": 300000 }
+      ]
+    },
+
+    {
+      "CaseID": "K1021",
+      "Customers": ["C0021"],
+      "Product": [
+        { "ProductID": "510140", "type": "Madad", "Amount": 100000 }
+      ]
+    },
+    {
+      "CaseID": "K1022",
+      "Customers": ["C0021", "C0022"],
+      "Product": [
+        { "ProductID": "510141", "type": "Ribit", "Amount": 550000 },
+        { "ProductID": "510142", "type": "Agach", "Amount": 250000 }
+      ]
+    },
+    {
+      "CaseID": "K1023",
+      "Customers": ["C0023"],
+      "Product": [
+        { "ProductID": "510143", "type": "Agach", "Amount": 1000000 }
+      ]
+    },
+    {
+      "CaseID": "K1024",
+      "Customers": ["C0024"],
+      "Product": [
+        { "ProductID": "510144", "type": "Madad", "Amount": 420000 },
+        { "ProductID": "510145", "type": "Ribit", "Amount": 180000 }
+      ]
+    },
+    {
+      "CaseID": "K1025",
+      "Customers": ["C0024", "C0025"],
+      "Product": [
+        { "ProductID": "510146", "type": "Ribit", "Amount": 990000 }
+      ]
+    },
+
+    {
+      "CaseID": "K1026",
+      "Customers": ["C0026"],
+      "Product": [
+        { "ProductID": "510147", "type": "Madad", "Amount": 770000 },
+        { "ProductID": "510148", "type": "Agach", "Amount": 230000 }
+      ]
+    },
+    {
+      "CaseID": "K1027",
+      "Customers": ["C0027"],
+      "Product": [
+        { "ProductID": "510149", "type": "Agach", "Amount": 610000 }
+      ]
+    },
+    {
+      "CaseID": "K1028",
+      "Customers": ["C0027", "C0028"],
+      "Product": [
+        { "ProductID": "510150", "type": "Ribit", "Amount": 500000 },
+        { "ProductID": "510151", "type": "Madad", "Amount": 500000 }
+      ]
+    },
+    {
+      "CaseID": "K1029",
+      "Customers": ["C0029"],
+      "Product": [
+        { "ProductID": "510152", "type": "Madad", "Amount": 250000 }
+      ]
+    },
+    {
+      "CaseID": "K1030",
+      "Customers": ["C0030"],
+      "Product": [
+        { "ProductID": "510153", "type": "Ribit", "Amount": 830000 },
+        { "ProductID": "510154", "type": "Agach", "Amount": 170000 }
+      ]
+    }
+  ]
+}

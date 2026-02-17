@@ -1,0 +1,15 @@
+[
+		{"name":"Customer","type":"entity","description":"לקוח, לווה","properties":{"id":"Customer_ID","cases":"Case_ID[]"}},
+		{"name":"Case","type":"entity","description":"תיק , הלוואה, משכנתא","properties":{"id":"Case_ID","products":"Product_ID[]","assets":"Asset_ID[]"}},
+		{"name":"Product","type":"entity","description":"מוצר, משנה, יתרה לסילוק","properties":{"id":"Product_ID","product_type":"Product_Type","total_amount":"payoff_amount"}},
+		{"name":"Assets","type":"entity","description":"נכסים","properties":{"id":"Asset_ID","cases":"Case_ID[]"}},
+		{"name":"Insurance","type":"entity","description":"ביטוחים, ביטחונות ","properties":{"id":"InsuranceID","cases":"Case_ID"}},
+		{"name":"Customers_Cases","type":"link-entity","description":"קשר דו כיווני לקוח תיק","properties":{"id":["Customer_ID","Case_ID"]}},
+		{"name":"Assets_Cases","type":"entity","description":"קשר דו כיווני נכס  תיק","properties":{"id":["Asset_ID","Case_ID"]}},
+		{"name":"Payment","type":"entity","description":"תנועות מוצר, ,תשלום, החזר ","properties":{"id":"Transaction_ID","date":"Transaction_Data","type":"Transaction_Type"}}
+
+		
+		
+
+		
+]

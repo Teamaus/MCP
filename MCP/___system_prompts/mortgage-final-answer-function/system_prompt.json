@@ -1,0 +1,14 @@
+{
+	"from":"gemma3:27b",
+	"system":{
+	"role":"system",
+	"content": {"file":"content.json"},
+	"function-list":{"file":"fa-func.json"}
+	
+	},
+	"parameters":{
+		"temprature":0,
+		"top-p":1
+	}
+		
+}

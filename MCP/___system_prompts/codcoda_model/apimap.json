@@ -1,0 +1,10 @@
+
+
+[
+	
+	{"api_name":"early-stage-2","input":["Date_ID"],"entities":["Stock"]}
+	,{"api_name":"stage-2","input":["Customer_ID"],"output":["Case[]"],"entities":["Customer_Cases"]}
+	,{"api_name":"listOf_Customers_Cases","input":["Case_ID"],"output":["Customer[]"],"entities":["Customer_Cases"]}
+	
+]
+

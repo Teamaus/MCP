@@ -1,0 +1,14 @@
+
+
+[
+	{"api_name":"listOf_Product","from":["Case"],"to":["Product"]}
+	,{"api_name":"listOf_Customer_Cases","from":["Customer"],"to":["Case"]}
+	,{"api_name":"listOf_Case_Customers","from":["Case"],"to":["Customer"]}
+	,{"api_name":"get_product","from":["Product"],"to":["Product"]}
+	,{"api_name":"listOf_Insurance","from":["Case"],"to":["Insurance"]}
+	
+	
+]
+
+
+

@@ -1,0 +1,196 @@
+QUS למה התשלום החודשי של הלקוח עלה? באיזה שלב נמצאת המשכנתא של הלקוח?
+URL:===>> http://127.0.0.1:11434/api/generate
+POST: {
+  hostname: '127.0.0.1',
+  port: '11434',
+  path: '/api/generate',
+  method: 'POST',
+  headers: { 'Content-Length': 212, 'content-type': 'application/json' }
+} {"prompt":"מה הסכום הכולל של כל המשנים של לקוח C0001\n{\"ENV_CONTRACTS\":{\"source_entities\":[\"Customer\"]}}","model":"mortgage_intent_2","stream":false,"options":{"logit_all":true}} http:
+OBJ LOG: {
+  intent: 'calculate_total_product_amount',
+  source_entities: [ 'Customer' ],
+  target_entities: [ 'Product' ],
+  relation_entities: [ 'Customers_Cases', 'Case', 'Product' ]
+}
+HERE>>>: {
+  intent: 'calculate_total_product_amount',
+  source_entities: [ 'Customer' ],
+  target_entities: [ 'Product' ],
+  relation_entities: [ 'Customers_Cases', 'Case', 'Product' ]
+} [ 'Product' ] [ 'intent', 'source_entities', 'target_entities', 'relation_entities' ]
+TARGET ENTITIES function
+getPath [ 'Customer' ] [ 'Product' ] 0
+SOURCE API [
+  {
+    api_name: 'listOf_Customer_Cases',
+    from: [ 'Customer' ],
+    to: [ 'Case' ]
+  }
+] []
+Current API : [ 'Customer' ] [ 'Case' ]
+Visited : [ [ [ 'Customer' ], [ 'Case' ] ] ]
+API Recursive {
+  api_name: 'listOf_Customer_Cases',
+  from: [ 'Customer' ],
+  to: [ 'Case' ]
+}
+getPath [ 'Case' ] [ 'Product' ] 1
+SOURCE API [
+  { api_name: 'listOf_Product', from: [ 'Case' ], to: [ 'Product' ] },
+  {
+    api_name: 'listOf_Case_Customers',
+    from: [ 'Case' ],
+    to: [ 'Customer' ]
+  },
+  {
+    api_name: 'listOf_Insurance',
+    from: [ 'Case' ],
+    to: [ 'Insurance' ]
+  }
+] [ [ [ 'Customer' ], [ 'Case' ] ] ]
+Current API : [ 'Case' ] [ 'Product' ]
+Visited : [ [ [ 'Customer' ], [ 'Case' ] ], [ [ 'Case' ], [ 'Product' ] ] ]
+API Found { api_name: 'listOf_Product', from: [ 'Case' ], to: [ 'Product' ] }
+Path Recursice: [ { api_name: 'listOf_Product', from: [ 'Case' ], to: [ 'Product' ] } ]
+URL: http://localhost:3003/api/shoham/customer
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/customer',
+  method: 'POST',
+  headers: { 'Content-Length': 22, 'content-type': 'application/json' }
+} {"CustomerID":"C0001"} http:
+MAP_PARAMS: { CaseID: 'Cases' }
+RSPONSE...: {
+  response: { CustomerID: 'C0001', Name: 'לקוח 01', Cases: [ 'K1001', 'K1002' ] }
+} object
+getValue KEY: Cases
+OBJ IS: {
+  response: { CustomerID: 'C0001', Name: 'לקוח 01', Cases: [ 'K1001', 'K1002' ] }
+}
+K response
+getValue KEY: Cases
+KEY=>>> CaseID {
+  Cases: {
+    entity: 'Case',
+    field: 'CaseID',
+    isArray: true,
+    type: 'entity_field'
+  }
+}
+URL: http://localhost:3003/api/shoham/case
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/case',
+  method: 'POST',
+  headers: { 'Content-Length': 18, 'content-type': 'application/json' }
+} {"CaseID":"K1001"} http:
+URL: http://localhost:3003/api/shoham/case
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/case',
+  method: 'POST',
+  headers: { 'Content-Length': 18, 'content-type': 'application/json' }
+} {"CaseID":"K1002"} http:
+MAP_PARAMS: { ProductID: 'Products' }
+RSPONSE...: [
+  {
+    response: {
+      CaseID: 'K1001',
+      Customers: [Array],
+      Products: [Array],
+      Insurances: [Array]
+    }
+  },
+  {
+    response: {
+      CaseID: 'K1002',
+      Customers: [Array],
+      Products: [Array],
+      Insurances: [Array]
+    }
+  }
+] object
+getValue KEY: Products
+OBJ IS: {
+  response: {
+    CaseID: 'K1001',
+    Customers: [ 'C0001' ],
+    Products: [ 'P447654' ],
+    Insurances: [ 'I90001' ]
+  }
+}
+K response
+getValue KEY: Products
+getValue KEY: Products
+OBJ IS: {
+  response: {
+    CaseID: 'K1002',
+    Customers: [ 'C0001', 'C0002' ],
+    Products: [ 'P323567', 'P510112' ],
+    Insurances: [ 'I90002', 'I90003' ]
+  }
+}
+K response
+getValue KEY: Products
+KEY=>>> ProductID {
+  Products: {
+    entity: 'Product',
+    field: 'ProductID',
+    isArray: true,
+    type: 'entity_field'
+  }
+}
+URL: http://localhost:3003/api/shoham/product
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/product',
+  method: 'POST',
+  headers: { 'Content-Length': 23, 'content-type': 'application/json' }
+} {"ProductID":"P447654"} http:
+URL: http://localhost:3003/api/shoham/product
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/product',
+  method: 'POST',
+  headers: { 'Content-Length': 23, 'content-type': 'application/json' }
+} {"ProductID":"P323567"} http:
+URL: http://localhost:3003/api/shoham/product
+POST: {
+  hostname: 'localhost',
+  port: '3003',
+  path: '/api/shoham/product',
+  method: 'POST',
+  headers: { 'Content-Length': 23, 'content-type': 'application/json' }
+} {"ProductID":"P510112"} http:
+RESP: [
+  {
+    response: {
+      ProductID: 'P447654',
+      type: 'Madad',
+      Amount: 1000000,
+      CaseID: 'K1001'
+    }
+  },
+  {
+    response: {
+      ProductID: 'P323567',
+      type: 'Ribit',
+      Amount: 1000000,
+      CaseID: 'K1002'
+    }
+  },
+  {
+    response: {
+      ProductID: 'P510112',
+      type: 'Madad',
+      Amount: 750000,
+      CaseID: 'K1002'
+    }
+  }
+]

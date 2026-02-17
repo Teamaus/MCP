@@ -5,10 +5,61 @@ import  {Request, Response } from 'express';
 import { ApiMetaData, ModelConfiguration, ModelMetaData } from './contracts/model-meta-data';
 import { OllamaService } from './ollama-service';
 import { HttpService } from './httpService';
+import { ApiRunnerService } from './services/ApiRunner/ApiRunnerService';
+import { ApiMapCallsService } from './services/ApiMapCallsMediator/ApiMapCallsService';
+import { ApiMapService } from './services/ApiMap/ApiMapService';
+import { ApiMapData } from './contracts/IApiMapData';
+function parseLLMResponse(input:string)
+{
+	const normalText = input.replace("```json", "")
+		   .replace("```", "")
+		   .trim()
+	const responseObj = JSON.parse(normalText)
+	
+	const obj = JSON.parse(responseObj.response)
+	console.log("OBJ LOG:",obj)
+	if (obj["no-answer"])
+		return obj 
+	console.log("HERE>>>:",obj,obj.target_entities,Object.keys(obj))
+	if (!obj.target_entities)
+	{
+		console.log("NO TARGET ENTITIES")
+		const no_answer = "אין תשובה"
+		return {"no-answer":no_answer}
+	}
+
+	const rel_ent = [...obj.relation_entities]
+	console.log("TARGET ENTITIES",typeof obj.target_entities.map)
+	//const out = rel_ent.map((ent,index)=>index==0?[obj.source_entities[0],ent]:[rel_ent[index-1],ent])
+	const target = obj.target_entities.map((ent:any)=>ent.name?ent.name:ent)
+	const source = obj.source_entities.map((ent:any)=>ent.name?ent.name:ent)
+	const source_target = {source,target}
+	return source_target
+}
 
 export class MCPServerEngine{
 	httpService = new HttpService()
 	ollamaService = new OllamaService(this.httpService)  
+	apiRunnerService = new ApiRunnerService() 
+	apiMapService = new ApiMapService() 
+	async getSourceTargetEntities(modelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}):Promise<any>
+	{
+		const input_2=`${clientPrompt}\n${JSON.stringify(env_contracts)}`
+		const response = await this.ollamaService.generate( input_2,modelName)
+		const source_target = parseLLMResponse(response)
+		return source_target
+
+	}
+	configure_services(model_name:string,host:string)
+	{
+		this.apiMapService.configure(model_name)
+		
+		this.apiRunnerService.configure(model_name,host)
+		
+
+	}
+	
+	
 	async configure(modelConfiguration:ModelConfiguration):Promise<any>
 	{
 		
@@ -22,6 +73,12 @@ export class MCPServerEngine{
 	private missing_params(params:any):any{
 		return Object.values(params).filter(v=>v=="__missing").length>0
 	}
+
+	async run_api(api_path:ApiMapData[],initial_params:any):Promise<any>{
+		const apiPathCalls = this.apiRunnerService.getApiCalls(this.apiRunnerService.apiCalls,api_path)
+		return await this.apiRunnerService.run(apiPathCalls,initial_params)
+	}
+	
 	async run_chain(api_arr:ApiMetaData[]):Promise<any[]>
 	{
 		
@@ -36,7 +93,8 @@ export class MCPServerEngine{
 			let params = api_arr[i].params
 			if (this.missing_params(params))
 			{
-				params = await this.prompt_params("next_api",api_arr[i],agg_response)
+					//Here we will have a service .... 
+					params = await this.prompt_params("next_api",api_arr[i],agg_response)
 				if (this.missing_params(params))
 				{
 					return ["missng_params"]
@@ -70,8 +128,16 @@ export class MCPServerEngine{
 		console.log("NORMAL TEXT:",normalText)
 		
 		if (typeof normalText === 'string') {
+				try
+				{
   				const data = JSON.parse(normalText)
+				
 				return data
+				}
+				catch(e)
+				{
+					return normalText
+				}
 		}
 		else
 			return normalText

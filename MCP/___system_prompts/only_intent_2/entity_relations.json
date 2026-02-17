@@ -1,0 +1,6 @@
+[
+	{"type":"one-to-many","from":"A","to":"B","pk":"A_ID","fk":"A_ID"}
+	,{"type":"one-to-many","from":"B","to":"C","pk":"B_ID","fk":"B_ID"}
+	,{"type":"one-to-many","from":"C","to":"D","pk":"C_ID","fk":"C_ID"}
+	,{"type":"many-to-many","entities":["A","X"],"link_entity":"A_X"}
+]

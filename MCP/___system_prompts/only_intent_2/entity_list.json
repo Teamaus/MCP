@@ -1,0 +1,14 @@
+[
+		{"name":"A","type":"entity","description":"אליף","properties":{"id":"A_ID","score":"number","children":"B_ID[]"}},
+		{"name":"B","type":"entity","description":"בטיח","properties":{"id":"B_ID","score":"number","children":"C_ID[]"}},
+		{"name":"C","type":"entity","description":"גמיל","properties":{"id":"C_ID","score":"number","children":"D_ID[]"}},
+		{"name":"D","type":"entity","description":"דליד","properties":{"id":"D_ID","score":"number"}},
+		{"name":"X","type":"entity","description":"קסליט","properties":{"id":"X_ID","score":"number"}},
+		{"name":"A_X","type":"entity","description":"דו כיווני אליף - קסליט  ","properties":{"id":["A_ID","X_ID"]}}
+
+
+		
+		
+		
+
+]

@@ -1,6 +1,6 @@
 {
 	"generic/api/getRates":{
-		"data":	"<rates><rate date='202512'>4.25/rate><rate date='202511'>4.5</rate></rate>"
+		"data":	"<rates><rate date='202512'>4.25</rate><rate date='202511'>4.5</rate></rate>"
 
 	},
 	"generic/api/getMadad":{

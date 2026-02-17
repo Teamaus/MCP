@@ -1,0 +1,32 @@
+
+{
+	"fields":[
+		{
+			"name":"A",
+			"value":45
+		},
+		{
+			"name":"A",
+			"value":38
+		},
+		{
+			"name":"B",
+			"value":"ST"
+		},
+		{
+			"name":"B",
+			"value":"M"
+		},
+		{
+			"name":"D",
+			"value":"202511"
+		},
+		{
+			"name":"D",
+			"value":"202512"
+		}
+		
+
+
+	]
+}

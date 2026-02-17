@@ -1,0 +1,9 @@
+{
+	"api/shoham/customer":{"module":"./shoham-plugins/apiService.ts","class":"Customer","type":"plugin"},
+	"api/shoham/case":{"module":"./shoham-plugins/apiService.ts","class":"Case","type":"plugin"},
+	"api/shoham/product":{"module":"./shoham-plugins/apiService.ts","class":"Product","type":"plugin"},
+	"api/shoham/insurance":{"module":"./shoham-plugins/apiService.ts","class":"Insurance","type":"plugin"}
+
+
+	
+}

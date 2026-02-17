@@ -22,7 +22,8 @@ export class OllamaService{
 		const url = this.modelServerConfiguration.configuration.base_url+"/generate"
 		console.log("URL:===>>",url)
 		const stream = false
-		return await this.httpService.post(url,{prompt,model,stream}
+		const options = {"logit_all":true}
+		return await this.httpService.post(url,{prompt,model,stream,options}
 				,{"content-type":"application/json"})
 	}
 

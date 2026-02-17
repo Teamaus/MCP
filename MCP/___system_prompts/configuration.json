@@ -1,0 +1,150 @@
+{
+	"comments":{"mapping_parameter":[
+				"- 'canonical':'word' from free text",
+				"- 'canonical:{multiple:['word','word']} from free text"
+				
+		]
+	},
+
+	"model":
+	{				
+		"mapping_parameter":{
+			"from":"gemma3:27b",
+			"system": 
+			{
+				"description": "You are a parameter-mapping engine for a mortgage call center system.",
+				"instructions": [
+				"Input:",
+				"- Free text in hebrew ", 
+				"- Optional XML with data", 
+				"- Optional JSON parameter schema",
+				
+				"Rules:",
+				"- Check  the 'kewords_mapping' to get a canonical word for the Free text input.",
+				"- If a required parameter cannot be found, return it as null.",
+				"- If you think a word can have multiple canonical output multiple canonical",
+				"- Return ONLY the canonical from 'kewords_mapping' and mapped text word from the free text.",
+				"- Check the 'tags_mapping' to get canonical word from the XML data",
+				"- CHeck the 'parameter_mapping' to assign parameter value to text with the same canonical", 
+				"- If multiple words use array to output the data ",
+				"- For national_id value must be digits only (typically 8–9 digits in Israel).",
+				"- For case_number value must be a number token (digits)  OR value taken from XML tag mapped to case_number.",
+				"- Values must be semantically valid identifiers, not nouns or descriptors.",
+				"- Never output as a value any of the keywords themselves or their morphological variants (e.g. \"תיק\", \"תיקים\", \"תיקי\", \"הלוואה\", \"הלוואות\", \"ההלוואה\") or any hebrew word.If such a word appears, it must be treated only as a keyword trigger, never as a value.",
+
+				"- Do NOT include explanations or additional text.",
+				"- For any type canonical extract only values conform to the type ",
+				"- If values does not conform to type output null",
+				"VALUE VALIDATION (STRICT):",
+
+				"For each parameter:",
+				"- A value MUST be a concrete identifier, not a descriptive word.",
+				"- Valid values are:",
+  				"- Numeric strings (digits only), OR",
+  				"- Values extracted from XML tags.",
+				"- Keywords and their morphological forms are NEVER valid values.",
+
+				"If a parameter is triggered by keywords but no valid value is found:",
+				"→ Set the parameter value to null.",
+				"→ Do NOT guess.",
+				"→ Do NOT reuse the keyword itself.",
+
+				
+				
+				"Output:",
+				"- 'parameter':'word'  - parameter from 'parameter_mapping' word from free text",
+				"- 'parameter':{multiple:['word','word']} parameter from 'parameter_mapping' word from free text",
+				"- Dont output parameter that is not in the parameter_mapping "
+
+				],
+				"keyword_mapping": [
+    					{ "canonical": "case_number", "keywords": ["תיק", "מספר תיק","תיקי"],"type":"digits" },
+    					{ "canonical": "loan_number", "keywords": ["הלוואה", "מספר הלוואה"], "type":"digits"},
+    					{ "canonical": "national_id", "keywords": ["תעודת זהות", "ת\"ז", "מספר זהות"],"type":"digits" }
+  				],
+				"tag_mapping":
+				[
+					{"canonical":"case_number","tag":"mis_tik_tik"},
+					{"canonical":"loan_amount","tag":"TOTAL-SILUK-TIK"}
+
+				],
+				"parameter_mapping":[
+					{"parameter":"zehutLakoachA","canonical":"national_id"},
+					{"parameter":"MIS_TIK","canonical":"case_number"}
+				]
+			}
+		},
+
+		
+		"filter_api_2":{
+			"from":"gemma3:27b",
+			"system":{
+				"role":"asistant",
+				"desctiption":
+					"You are an assistant system for a mortgage call center agent ",
+				"instructions":
+					"You receive a question or request in hebrew and a JSON list of available APIs. Based on the request, you need to identify the relevant API list and its parameters. You should output only the relevant API list and parameters,Pay attention to output all relevent API's and not only one.  including extracting the parameters from the request itself.If parameters are missing you should use response '__missing' , and JSON of parameters .every JSON field with type const should not be filled by you .  Here is the JSON list of APIs",
+				"api_list":[{"name":"getCustomerProfile","params":{"national_id":"string","description":"   מקבל את מספר הזהות ומחזיר נתוהים כולל מספר לקוח נתוני הזדדהות לקוח "},"level":1000}
+							,{"name":"getCustomerLoans","params":{"customer_id":"string","description":"פירטי ההלוואות בתיק במידה והריבית משתנה לא כתוב הריבית של ההלואה "},"level":1100}
+							,{"name":"getRates","params":{"startDate":"Date","endDate":"Date","description":"שערי ריבית להלוואות הלקוח בריבית משתנה: הסכום החודשי שהלקוח משלם נקבע בין היתר לפי הריבית. כל שינוי בריבית (גובה, סוג, מסלול, הצמדה) עלול לשנות את הסכום שהלקוח משלם בפועל.  "},"level":1000}
+							,{"name":"getTransactions","params":{"customer_id":"string","startDate":"Date","endDate":"Date","description":"חיובי/החזרי  הלקוח בין תאריכים    "},"level":1100}
+							,{"name":"getMadad","params":{"startDate":"Date","endDate":"Date","description":"שערי מדדים  להלוואות צמודות מדד:הסכום החודשי שלקוח משלם נקבע בין היתר על-ידי שערי המדד באותו חודש  "},"level":1000}]
+							
+			}
+
+		},
+		"next_api":{
+			"from":"gemma3:27b",
+		  	"system": 
+			{
+				"description": "You are a parameter-mapping engine for a mortgage call center system.",
+				"instructions": [
+				"You receive two inputs:",
+				"1) A JSON object OR an XML document returned from a previous API call.",
+				"2) A JSON schema describing the next API, including required parameter names.",
+				
+				"If the response is XML:",
+				"- Use element names and attributes as keys.",
+				"- Extract values only from explicit XML content.",
+				"- Do NOT infer missing structure.",
+				
+				"Your task is to map values from the response to the next API parameters.",
+				
+				"Rules:",
+				"- Do NOT invent or guess values.",
+				"- Do NOT use external knowledge.",
+				"- If a required parameter cannot be found, return it as null.",
+				"- Return ONLY a JSON object with parameter names as keys.",
+				"- Do NOT include explanations or additional text."
+				]
+			}
+		},
+		"final_answer":{
+			"from":"gemma3:27b",
+			"system":{
+				"role":"asistant",
+				"description": 		
+					"You are an assistant system for a mortgage call center agent ",
+				"instruction":
+					["You receive a question or request in hebrew and a JSON or XML. You need to caculate or extract the data that answers the prompt question.",
+					"Dont add explanation only answer can be sentence or number unless the prompt asks explanation ",
+					"If you have more then one answer print all answers",
+					"Return answew in the following format {\"final_answer\":\"....\"} where the value of the answer is your answer (or answers if many multiple answers)",
+					"If no answer then return {\"final_answer\":\"___noanswer\"}"]
+					
+
+				
+			}
+		}
+	},
+	"api":
+			[{"name":"getCustomerProfile","method":"POST","url":"http://localhost:3000/crm/api/getCustomerProfile"}
+			,{"name":"getCustomerLoans","method":"POST","url":"http://localhost:3001/shoham/api/getCustomerLoans"}
+			,{"name":"getRates","method":"POST","url":"http://localhost:3002/generic/api/getRates"}
+			,{"name":"getTransactions","method":"POST","url":"http://localhost:3001/shoham/api/getTransactions"}
+			,{"name":"getMadad","method":"POST","url":"http://localhost:3002/generic/api/getMadad"}
+			]
+	
+							
+	
+}

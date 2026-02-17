@@ -1,0 +1,6 @@
+
+{
+	"date-of-transaction":[{"diff":14,"data":["2025-10-01","2025-11-15"],"reason":"day-of-charge"},{"diff":0,"data":["2025-11-15","2025-12-15"]}],
+	"total":[{"diff":100,"data":[2000,2100]},{"diff":-100,"data":[2100,2000]}],
+	"canonicals":[{"grace":"גרייס"},{"day-of-charge":"שינוי יום החיוב"}]
+}

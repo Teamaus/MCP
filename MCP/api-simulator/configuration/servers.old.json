@@ -1,0 +1,7 @@
+[
+	{"name":"site","port":3003,"configuration":{"type":"plugin","name":"plugins.json"}}
+	,{"name":"CRM","port":3000,"configuration":{"type":"file","name":"crm.json"}}
+	,{"name":"SHOHAM","port":3001,"configuration":{"type":"file","name":"shoham1.json"}}
+	,{"name":"General","port":3002,"configuration":{"type":"file","name":"generic.json"}}
+
+]

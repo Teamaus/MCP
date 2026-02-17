@@ -1,0 +1,98 @@
+{
+"shoham/api/getCustomerLoans":{
+		"data":	{
+				  "customer_id": "1234",
+  				  "fields": [
+    				{
+      				"record_id": 1,
+      				"name": "loan_id",
+      				"value": "1"
+    				},
+						{
+						"record_id": 1,
+						"name": "type",
+						"value": "madad"
+						},
+						{
+						"record_id": 1,
+						"name": "amount",
+						"value": 100000
+						},
+
+						{
+						"record_id": 2,
+						"name": "loan_id",
+						"value": "2"
+						},
+						{
+						"record_id": 2,
+						"name": "type",
+						"value": "ribit"
+						},
+						{
+						"record_id": 2,
+						"name": "rate",
+						"value": 1.5
+						},
+						{
+						"record_id": 2,
+						"name": "amount",
+						"value": 37000
+						}
+					]
+			}
+
+
+		},
+	"shoham/api/getTransactions":{
+		"data":{
+  "customer_id": "1234",
+  
+  "fields": [
+    {
+      "record_type": "transaction",
+      "record_id": 1,
+      "name": "date",
+      "value": "202512"
+    },
+    {
+      "record_type": "transaction",
+      "record_id": 1,
+      "name": "amount",
+      "value": 2100
+    },
+
+    {
+      "record_type": "transaction",
+      "record_id": 2,
+      "name": "date",
+      "value": "202512"
+    },
+    {
+      "record_type": "transaction",
+      "record_id": 2,
+      "name": "amount",
+      "value": 100,
+	  "comment":"עמלה"
+	  
+    },
+    
+    {
+      "record_type": "transaction",
+      "record_id": 3,
+      "name": "date",
+      "value": "202511"
+    },
+    {
+      "record_type": "transaction",
+      "record_id": 3,
+      "name": "amount",
+      "value": 2100
+    }
+  ]
+
+
+}
+
+	}
+}

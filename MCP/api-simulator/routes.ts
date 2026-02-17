@@ -1,11 +1,22 @@
 import * as fs from 'fs'
 import express, { Request, Response } from 'express';
 import cors from 'cors';
+import { Factory, IRequestHandler } from './factory';
+
+import { IEntity } from './simulator-services/EntityService';
+import { RegistryService } from './simulator-services/registryService';
+
+
 export class RouteGenerator
 {
 	configuration:{[key:string]:any}
 	app=express()
-	constructor(private port:number,private routeConfigPath:string){
+	registry  = new RegistryService() 
+	constructor(private name:string,private port:number,private routeConfigPath:string){
+		this.app.use(express.json());
+		this.app.use(cors())
+		
+		
 		const data = fs.readFileSync(`./configuration/${this.routeConfigPath}`,"utf8")
 		this.configuration = JSON.parse(data)
 	}
@@ -13,26 +24,33 @@ export class RouteGenerator
 		const data = fs.readFileSync(`./configuration/${this.routeConfigPath}`,"utf8")
 		this.configuration = JSON.parse(data)
 	}
-	generateSingleRoute(route:string){
+	generateSingleRoute(route:string,className:string){
 		return this.app.post(`/${route}`,async (req:Request,res:Response)=>
 		{
-			const response = this.configuration[route].data
+
+			const handler:IEntity = this.registry.createEntity(className)
+			console.log("HANDLER:",handler,className)
+			console.log("REGISTRY:",this.registry)
+			console.log("REQ:",req.body,this.configuration[route])
+			const response = handler.handle(req.body) 
+			console.log("RESPONSE TYPE:",typeof response )
 			res.send({response})
 		})
 	}
-	generateRoutes(){
+	async generateRoutes(){
 		const routes = Object.keys(this.configuration)
-		return routes.map(route=>this.generateSingleRoute(route))
+		console.log("Config:",this.configuration)
+		await this.registry.loadModule("/Users/avrahamzilberman/Development/model-context-protocol/MCP/api-simulator/shoham-plugins/apiService")
+		console.log("Registry:",this.registry.registry)
+		return routes.map(route=>this.generateSingleRoute(route,this.configuration[route].class))
 
 
 	}
 	start(){
-		this.app.use(express.json());
-		this.app.use(cors())
 		
 		this.app.get("/",(req: Request, res: Response) => {
 
-			const resp = "Hello API simulator Server"
+			const resp = "Hello API simulator Server "+this.name
 			this.loadData()
 			res.send(resp);
 		});

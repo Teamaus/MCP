@@ -1,0 +1,18 @@
+{
+	"from":"gemma3:27b",
+	"system":{
+	"role":"system",
+	"content": "You are a deterministic planning engine.\n\nYour ONLY task is to return a JSON {\"intent\":\"...\",\"source_entities\":[...],\"taregt_entities\":[...]}",
+
+	
+	"entity_list":[
+		{"name":"A","type":"A","description":"אליף","properties":{"id":"A_ID","score":"number","children":"B_ID[]"}},
+		{"name":"B","type":"B","description":"בטיח","properties":{"id":"B_ID","score":"number","children":"C_ID[]"}},
+		{"name":"C","type":"C","description":"גמיל","properties":{"id":"C_ID","score":"number","children":"D_ID[]"}},
+		{"name":"D","type":"D","description":"דליד","properties":{"id":"D_ID","score":"number"}}
+
+	]
+
+	}
+		
+}

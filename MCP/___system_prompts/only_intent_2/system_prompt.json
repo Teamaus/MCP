@@ -1,0 +1,11 @@
+{
+	"from":"gemma3:27b",
+	"system":{
+	"role":"system",
+	"content": {"file":"content.json"},
+	"entity_list":{"file":"entity_list.json"},
+	"entity_relations":{"file":"entity_relations.json"}
+
+	}
+		
+}

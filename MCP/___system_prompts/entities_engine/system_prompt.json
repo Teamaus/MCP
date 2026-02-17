@@ -1,0 +1,52 @@
+{
+	"from":"gemma3:27b",
+
+	"system":{
+	"role":"system",
+	"content": ["------ROLE------",
+				"-You are a deterministic entities relation query engine.",
+				"-You get a query in hebrew regarding entities relation.",
+				"------INSTRUCTIONS------",
+				"-Queries are only regarding the 'entities_list'",
+				"-Your answer should be base ONLY on the 'entities_list' and 'entities_relations' ",
+				"------OUTPUT FORMAT------",
+				"- if relation exists {\"answer\":true,\"intent\":\"...\",\"from\":\"...\",\"to\":\"...\",\"path_type\":direct|indirect,\"path\": [{\"relation_index\": 0,\"relation\": { /* exact relation object */ },\"from\": \"...\",\"to\": \"...\"}]}" ,
+				"- if relation NOT exists {\"answer\":false,\"intent\":\"...\",\"from\":\"...\",\"to\":\"...\",\"path_type\":direct|indirect,\"path\": [{\"relation_index\": 0,\"relation\": { /* exact relation object */ },\"from\": \"...\",\"to\": \"...\"}]}",
+				"- if unknown entity {\"answer\":\"unknow entity\",\"entity\":\"...\"}"
+	
+
+	],
+	
+    
+  
+	"entities_list":[
+		{"name":"A","type":"A","description":"אליף","properties":{"id":"A_ID","score":"number","children":"B_ID[]"}},
+		{"name":"B","type":"B","description":"בטיח","properties":{"id":"B_ID","score":"number","children":"C_ID[]"}},
+		{"name":"C","type":"C","description":"גמיל","properties":{"id":"C_ID","score":"number","children":"D_ID[]"}},
+		{"name":"D","type":"D","description":"דליד","properties":{"id":"D_ID","score":"number"}}
+
+	],
+	"entities_relations":[
+		{
+ 			"from": "A",
+  			"to": "B",
+  			"type": "one_to_many",
+  			"foreign_key": { "field": "A_ID", "on": "B" }
+		},
+		{
+ 			"from": "B",
+  			"to": "C",
+  			"type": "one_to_many",
+  			"foreign_key": { "field": "B_ID", "on": "C" }
+		},
+		{
+ 			"from": "C",
+  			"to": "D",
+  			"type": "one_to_many",
+  			"foreign_key": { "field": "C_ID", "on": "D" }
+		}
+		
+		
+	]
+}
+}

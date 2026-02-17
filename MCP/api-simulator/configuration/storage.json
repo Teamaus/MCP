@@ -1,0 +1,154 @@
+{
+  "Customer": [
+    { "CustomerID": "C0001", "Name": "לקוח 01", "Cases": ["K1001", "K1002"] },
+    { "CustomerID": "C0002", "Name": "לקוח 02", "Cases": ["K1002", "K1003"] },
+    { "CustomerID": "C0003", "Name": "לקוח 03", "Cases": ["K1003"] },
+    { "CustomerID": "C0004", "Name": "לקוח 04", "Cases": ["K1004", "K1005"] },
+    { "CustomerID": "C0005", "Name": "לקוח 05", "Cases": ["K1005", "K1006"] },
+    { "CustomerID": "C0006", "Name": "לקוח 06", "Cases": ["K1006", "K1007"] },
+    { "CustomerID": "C0007", "Name": "לקוח 07", "Cases": ["K1007"] },
+    { "CustomerID": "C0008", "Name": "לקוח 08", "Cases": ["K1008", "K1009"] },
+    { "CustomerID": "C0009", "Name": "לקוח 09", "Cases": ["K1009"] },
+    { "CustomerID": "C0010", "Name": "לקוח 10", "Cases": ["K1010"] },
+
+    { "CustomerID": "C0011", "Name": "לקוח 11", "Cases": ["K1011", "K1012"] },
+    { "CustomerID": "C0012", "Name": "לקוח 12", "Cases": ["K1012", "K1013"] },
+    { "CustomerID": "C0013", "Name": "לקוח 13", "Cases": ["K1013"] },
+    { "CustomerID": "C0014", "Name": "לקוח 14", "Cases": ["K1014", "K1015"] },
+    { "CustomerID": "C0015", "Name": "לקוח 15", "Cases": ["K1015"] },
+
+    { "CustomerID": "C0016", "Name": "לקוח 16", "Cases": ["K1016", "K1017"] },
+    { "CustomerID": "C0017", "Name": "לקוח 17", "Cases": ["K1017", "K1018"] },
+    { "CustomerID": "C0018", "Name": "לקוח 18", "Cases": ["K1018"] },
+    { "CustomerID": "C0019", "Name": "לקוח 19", "Cases": ["K1019", "K1020"] },
+    { "CustomerID": "C0020", "Name": "לקוח 20", "Cases": ["K1020"] },
+
+    { "CustomerID": "C0021", "Name": "לקוח 21", "Cases": ["K1021", "K1022"] },
+    { "CustomerID": "C0022", "Name": "לקוח 22", "Cases": ["K1022"] },
+    { "CustomerID": "C0023", "Name": "לקוח 23", "Cases": ["K1023"] },
+    { "CustomerID": "C0024", "Name": "לקוח 24", "Cases": ["K1024", "K1025"] },
+    { "CustomerID": "C0025", "Name": "לקוח 25", "Cases": ["K1025", "K1026"] },
+
+    { "CustomerID": "C0026", "Name": "לקוח 26", "Cases": ["K1026"] },
+    { "CustomerID": "C0027", "Name": "לקוח 27", "Cases": ["K1027", "K1028"] },
+    { "CustomerID": "C0028", "Name": "לקוח 28", "Cases": ["K1028"] },
+    { "CustomerID": "C0029", "Name": "לקוח 29", "Cases": ["K1029"] },
+    { "CustomerID": "C0030", "Name": "לקוח 30", "Cases": ["K1030"] }
+  ],
+
+  "Case": [
+    { "CaseID": "K1001", "Customers": ["C0001"], "Products": ["P447654"], "Insurances": ["I90001"] },
+    { "CaseID": "K1002", "Customers": ["C0001", "C0002"], "Products": ["P323567", "P510112"], "Insurances": ["I90002", "I90003"] },
+    { "CaseID": "K1003", "Customers": ["C0002", "C0003"], "Products": ["P510113"], "Insurances": [] },
+    { "CaseID": "K1004", "Customers": ["C0004"], "Products": ["P510114", "P510115"], "Insurances": ["I90004"] },
+    { "CaseID": "K1005", "Customers": ["C0004", "C0005"], "Products": ["P510116"], "Insurances": ["I90005"] },
+    { "CaseID": "K1006", "Customers": ["C0005", "C0006"], "Products": ["P510117", "P510118"], "Insurances": [] },
+    { "CaseID": "K1007", "Customers": ["C0006", "C0007"], "Products": ["P510119"], "Insurances": ["I90006"] },
+    { "CaseID": "K1008", "Customers": ["C0008"], "Products": ["P510120", "P510121"], "Insurances": [] },
+    { "CaseID": "K1009", "Customers": ["C0008", "C0009"], "Products": ["P510122"], "Insurances": ["I90007"] },
+    { "CaseID": "K1010", "Customers": ["C0010"], "Products": ["P510123", "P510124"], "Insurances": [] },
+
+    { "CaseID": "K1011", "Customers": ["C0011"], "Products": ["P510125"], "Insurances": ["I90008"] },
+    { "CaseID": "K1012", "Customers": ["C0011", "C0012"], "Products": ["P510126", "P510127"], "Insurances": ["I90009"] },
+    { "CaseID": "K1013", "Customers": ["C0012", "C0013"], "Products": ["P510128"], "Insurances": [] },
+    { "CaseID": "K1014", "Customers": ["C0014"], "Products": ["P510129", "P510130"], "Insurances": ["I90010"] },
+    { "CaseID": "K1015", "Customers": ["C0014", "C0015"], "Products": ["P510131"], "Insurances": ["I90011"] },
+
+    { "CaseID": "K1016", "Customers": ["C0016"], "Products": ["P510132", "P510133"], "Insurances": [] },
+    { "CaseID": "K1017", "Customers": ["C0016", "C0017"], "Products": ["P510134"], "Insurances": ["I90012", "I90013"] },
+    { "CaseID": "K1018", "Customers": ["C0017", "C0018"], "Products": ["P510135", "P510136"], "Insurances": [] },
+    { "CaseID": "K1019", "Customers": ["C0019"], "Products": ["P510137"], "Insurances": ["I90014"] },
+    { "CaseID": "K1020", "Customers": ["C0019", "C0020"], "Products": ["P510138", "P510139"], "Insurances": [] },
+
+    { "CaseID": "K1021", "Customers": ["C0021"], "Products": ["P510140"], "Insurances": ["I90015"] },
+    { "CaseID": "K1022", "Customers": ["C0021", "C0022"], "Products": ["P510141", "P510142"], "Insurances": [] },
+    { "CaseID": "K1023", "Customers": ["C0023"], "Products": ["P510143"], "Insurances": ["I90016"] },
+    { "CaseID": "K1024", "Customers": ["C0024"], "Products": ["P510144", "P510145"], "Insurances": ["I90017"] },
+    { "CaseID": "K1025", "Customers": ["C0024", "C0025"], "Products": ["P510146"], "Insurances": [] },
+
+    { "CaseID": "K1026", "Customers": ["C0025", "C0026"], "Products": ["P510147", "P510148"], "Insurances": ["I90018"] },
+    { "CaseID": "K1027", "Customers": ["C0027"], "Products": ["P510149"], "Insurances": [] },
+    { "CaseID": "K1028", "Customers": ["C0027", "C0028"], "Products": ["P510150", "P510151"], "Insurances": ["I90019"] },
+    { "CaseID": "K1029", "Customers": ["C0029"], "Products": ["P510152"], "Insurances": [] },
+    { "CaseID": "K1030", "Customers": ["C0030"], "Products": ["P510153", "P510154"], "Insurances": ["I90020"] }
+  ],
+
+  "Product": [
+    { "ProductID": "P447654", "type": "Madad", "Amount": 1000000, "CaseID": "K1001" },
+    { "ProductID": "P323567", "type": "Ribit", "Amount": 1000000, "CaseID": "K1002" },
+
+    { "ProductID": "P510112", "type": "Madad", "Amount": 750000, "CaseID": "K1002" },
+    { "ProductID": "P510113", "type": "Agach", "Amount": 400000, "CaseID": "K1003" },
+    { "ProductID": "P510114", "type": "Ribit", "Amount": 250000, "CaseID": "K1004" },
+    { "ProductID": "P510115", "type": "Agach", "Amount": 300000, "CaseID": "K1004" },
+    { "ProductID": "P510116", "type": "Madad", "Amount": 1200000, "CaseID": "K1005" },
+    { "ProductID": "P510117", "type": "Agach", "Amount": 950000, "CaseID": "K1006" },
+    { "ProductID": "P510118", "type": "Ribit", "Amount": 200000, "CaseID": "K1006" },
+    { "ProductID": "P510119", "type": "Madad", "Amount": 600000, "CaseID": "K1007" },
+    { "ProductID": "P510120", "type": "Ribit", "Amount": 600000, "CaseID": "K1008" },
+    { "ProductID": "P510121", "type": "Agach", "Amount": 150000, "CaseID": "K1008" },
+    { "ProductID": "P510122", "type": "Madad", "Amount": 820000, "CaseID": "K1009" },
+    { "ProductID": "P510123", "type": "Madad", "Amount": 300000, "CaseID": "K1010" },
+    { "ProductID": "P510124", "type": "Agach", "Amount": 180000, "CaseID": "K1010" },
+
+    { "ProductID": "P510125", "type": "Agach", "Amount": 700000, "CaseID": "K1011" },
+    { "ProductID": "P510126", "type": "Ribit", "Amount": 900000, "CaseID": "K1012" },
+    { "ProductID": "P510127", "type": "Madad", "Amount": 200000, "CaseID": "K1012" },
+    { "ProductID": "P510128", "type": "Madad", "Amount": 1100000, "CaseID": "K1013" },
+    { "ProductID": "P510129", "type": "Ribit", "Amount": 350000, "CaseID": "K1014" },
+    { "ProductID": "P510130", "type": "Agach", "Amount": 500000, "CaseID": "K1014" },
+    { "ProductID": "P510131", "type": "Madad", "Amount": 500000, "CaseID": "K1015" },
+
+    { "ProductID": "P510132", "type": "Madad", "Amount": 650000, "CaseID": "K1016" },
+    { "ProductID": "P510133", "type": "Ribit", "Amount": 450000, "CaseID": "K1016" },
+    { "ProductID": "P510134", "type": "Agach", "Amount": 120000, "CaseID": "K1017" },
+    { "ProductID": "P510135", "type": "Agach", "Amount": 980000, "CaseID": "K1018" },
+    { "ProductID": "P510136", "type": "Ribit", "Amount": 200000, "CaseID": "K1018" },
+    { "ProductID": "P510137", "type": "Madad", "Amount": 800000, "CaseID": "K1019" },
+    { "ProductID": "P510138", "type": "Agach", "Amount": 300000, "CaseID": "K1020" },
+    { "ProductID": "P510139", "type": "Ribit", "Amount": 500000, "CaseID": "K1020" },
+
+    { "ProductID": "P510140", "type": "Madad", "Amount": 100000, "CaseID": "K1021" },
+    { "ProductID": "P510141", "type": "Ribit", "Amount": 550000, "CaseID": "K1022" },
+    { "ProductID": "P510142", "type": "Agach", "Amount": 250000, "CaseID": "K1022" },
+    { "ProductID": "P510143", "type": "Agach", "Amount": 1000000, "CaseID": "K1023" },
+    { "ProductID": "P510144", "type": "Madad", "Amount": 420000, "CaseID": "K1024" },
+    { "ProductID": "P510145", "type": "Ribit", "Amount": 180000, "CaseID": "K1024" },
+    { "ProductID": "P510146", "type": "Ribit", "Amount": 990000, "CaseID": "K1025" },
+
+    { "ProductID": "P510147", "type": "Madad", "Amount": 770000, "CaseID": "K1026" },
+    { "ProductID": "P510148", "type": "Agach", "Amount": 230000, "CaseID": "K1026" },
+    { "ProductID": "P510149", "type": "Agach", "Amount": 610000, "CaseID": "K1027" },
+    { "ProductID": "P510150", "type": "Ribit", "Amount": 500000, "CaseID": "K1028" },
+    { "ProductID": "P510151", "type": "Madad", "Amount": 500000, "CaseID": "K1028" },
+    { "ProductID": "P510152", "type": "Madad", "Amount": 250000, "CaseID": "K1029" },
+    { "ProductID": "P510153", "type": "Ribit", "Amount": 830000, "CaseID": "K1030" },
+    { "ProductID": "P510154", "type": "Agach", "Amount": 170000, "CaseID": "K1030" }
+  ],
+
+  "Insurance": [
+    { "InsuranceID": "I90001", "companyName": "הראל", "policyType": "ביטוח חיים", "Amount": 500000, "CaseID": "K1001" },
+    { "InsuranceID": "I90002", "companyName": "מגדל", "policyType": "ביטוח משכנתא", "Amount": 900000, "CaseID": "K1002" },
+    { "InsuranceID": "I90003", "companyName": "כלל", "policyType": "ביטוח מבנה", "Amount": 300000, "CaseID": "K1002" },
+    { "InsuranceID": "I90004", "companyName": "הפניקס", "policyType": "אובדן כושר עבודה", "Amount": 400000, "CaseID": "K1004" },
+    { "InsuranceID": "I90005", "companyName": "מנורה", "policyType": "בריאות", "Amount": 200000, "CaseID": "K1005" },
+    { "InsuranceID": "I90006", "companyName": "איילון", "policyType": "תכולה", "Amount": 150000, "CaseID": "K1007" },
+    { "InsuranceID": "I90007", "companyName": "הראל", "policyType": "מבנה", "Amount": 350000, "CaseID": "K1009" },
+
+    { "InsuranceID": "I90008", "companyName": "כלל", "policyType": "חיים", "Amount": 600000, "CaseID": "K1011" },
+    { "InsuranceID": "I90009", "companyName": "מגדל", "policyType": "בריאות", "Amount": 250000, "CaseID": "K1012" },
+    { "InsuranceID": "I90010", "companyName": "הפניקס", "policyType": "חיים", "Amount": 450000, "CaseID": "K1014" },
+    { "InsuranceID": "I90011", "companyName": "מנורה", "policyType": "משכנתא", "Amount": 800000, "CaseID": "K1015" },
+
+    { "InsuranceID": "I90012", "companyName": "כלל", "policyType": "מבנה", "Amount": 280000, "CaseID": "K1017" },
+    { "InsuranceID": "I90013", "companyName": "איילון", "policyType": "תכולה", "Amount": 120000, "CaseID": "K1017" },
+    { "InsuranceID": "I90014", "companyName": "הראל", "policyType": "אכ\"ע", "Amount": 500000, "CaseID": "K1019" },
+
+    { "InsuranceID": "I90015", "companyName": "מגדל", "policyType": "חיים", "Amount": 300000, "CaseID": "K1021" },
+    { "InsuranceID": "I90016", "companyName": "כלל", "policyType": "בריאות", "Amount": 220000, "CaseID": "K1023" },
+    { "InsuranceID": "I90017", "companyName": "הפניקס", "policyType": "משכנתא", "Amount": 950000, "CaseID": "K1024" },
+    { "InsuranceID": "I90018", "companyName": "מנורה", "policyType": "מבנה", "Amount": 310000, "CaseID": "K1026" },
+    { "InsuranceID": "I90019", "companyName": "איילון", "policyType": "חיים", "Amount": 420000, "CaseID": "K1028" },
+    { "InsuranceID": "I90020", "companyName": "הראל", "policyType": "תכולה", "Amount": 140000, "CaseID": "K1030" }
+  ]
+}

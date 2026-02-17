@@ -1,20 +1,56 @@
 import { ModelConfiguration, ModelMetaData } from "./contracts/model-meta-data";
+import { MCPSystemPromptConfigurationService } from "./MCPConfigurationService";
 import { MCPServerEngine } from "./MCPServerEngine";
 import * as fs from 'fs'
 import * as path from 'path'
-
-
+const SYSTEM_PROMPTS_DIR = "___system_prompts"
 export class MCPClientEngine{
+	mcpServer = new MCPServerEngine() 
 	configuration:{[key:string]:any} = {}
-	constructor(){
-			const data = fs.readFileSync("./configuration/configuration.json","utf8")
+	systemConfigurationService = new MCPSystemPromptConfigurationService(`./${SYSTEM_PROMPTS_DIR}`)
+	
+	constructor(private host:string,private model_name:string){
+			const data = fs.readFileSync(`./${SYSTEM_PROMPTS_DIR}/configuration.json`,"utf8")
+			
 			this.configuration = JSON.parse(data)
 
 	}
+	configure_services(){
+		this.mcpServer.configure_services(this.model_name,this.host)
+		
+
+	}
+	async configure_model(modelName:string){
+		const conf =  this.systemConfigurationService.buildConfiguration(modelName)
+		
+
+		await this.configure(conf as ModelConfiguration)
+	}
 	async configure(modelConfiguration:ModelConfiguration){
 		const serverEngine = new MCPServerEngine()
+
 		return  await serverEngine.configure(modelConfiguration) 
 		
+	}
+	async api_prompt(apiModelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}):Promise<any>
+	{
+
+		const source_target = await this.mcpServer.getSourceTargetEntities(apiModelName,clientPrompt,env_contracts)
+		if (source_target["no-answer"])
+		{
+			return source_target
+		}
+		const path = this.mcpServer.apiMapService.getPath(source_target.source,source_target.target)
+		if (path.length==0)
+		{
+			return {"no-answer":true}
+			
+		}
+		const resp = await this.mcpServer.run_api(path,{CustomerID:"C0001"})
+
+		return resp
+		
+
 	}
 	async prompt(apiModelName:string,answerModelName:string,clientPrompt:string):Promise<any>{
 		const serverEngine  =  new MCPServerEngine()
@@ -30,4 +66,5 @@ export class MCPClientEngine{
 		return final_answer
 		
 	}
+	
 }

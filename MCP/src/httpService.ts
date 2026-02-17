@@ -7,6 +7,7 @@ export class HttpService{
 		const data = JSON.stringify(body);
   const urlObj = new URL(url);
   const client = urlObj.protocol==="https:"?https:http
+
   let  options: http.RequestOptions = {
     hostname: urlObj.hostname,
     port: urlObj.port || 443,
@@ -18,7 +19,7 @@ export class HttpService{
     },
   };
   options = client==https?{...options,agent:new https.Agent({rejectUnauthorized:false})}:options
-  console.log("POST:",options,data)
+  console.log("POST:",options,data,urlObj.protocol )
   return await new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let response = "";

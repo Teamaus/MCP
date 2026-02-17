@@ -1,0 +1,16 @@
+[
+	{"api_name":"listOf_Product","url":"/api/shoham/case"
+	,"in_schema":{"CaseID":{"entity":"Case","field":"CaseID"}}
+	,"out_schema":{"Products":{"entity":"Product","field":"ProductID","isArray":true}}}
+	,{"api_name":"listOf_Customer_Cases","url":"/api/shoham/customer"
+	,"in_schema":{"CustomerID":{"entity":"Customer","field":"CustomerID"}}
+	,"out_schema":{"Cases":{"entity":"Case","field":"CaseID","isArray":true}}}
+	,{"api_name":"listOf_Cases_Customers","url":"/api/shoham/case"
+	,"in_schema":{"CaseID":{"entity":"Case","field":"CaseID"}}
+	,"out_schema":{"Customer":{"entity":"Customer","field":"CustomerID"}}}
+	,{"api_name":"get_product","url":"/api/shoham/product"
+	,"in_schema":{"ProductID":{"entity":"Product","field":"ProductID"}}
+	,"out_schema":{"Product":{"entity":"Product","field":"ProductID"}
+	,"ProductDetails":{"entity":"Product","field":"ProductDetaild"}}}
+	
+]
