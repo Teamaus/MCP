@@ -47,9 +47,7 @@ async function main()
 //const input_2 = `{"intent": "get_products", "source_entities": [{"name": "Customer", "type": "entity", "properties": {"id": "4732567"}}], "taregt_entities": [{"name": "Product", "type": "entity"}], "relation_entities": []}`
 	const qus_ = [ "מה הסכום הכולל של כל המשנים של לקוח C0001"]//qus//["האם העלאת הריבית משפיעה על החזרי הלקוח"]//["אילו תיקים מושפעים משילוב פריים + מדד?"]
 	const model_name = "mortgage_intent_2"
-	const serverEngine = new MCPServerEngine()
 	const host = "http://localhost:3003"
-	serverEngine.configure_services(model_name,host)
 	const mcpClient = new MCPClientEngine(host,model_name)
 	mcpClient.configure_services()	
 	for (const input of qus_)
@@ -57,40 +55,8 @@ async function main()
 		const env_contracts2={"ENV_CONTRACTS":{source_entities:["Customer"]}}
 		const resp = await mcpClient.api_prompt(model_name,input,env_contracts2)
 		console.log("RESP:",resp)
-		/*const env_contracts={"ENV_CONTRACTS":{source_entities:["Customer"]}}
-		console.log("QUE:",input)
-		
-	
-		const source_target = await serverEngine.getSourceTargetEntities("mortgage_intent_2",input,env_contracts)
-	
-		if (source_target["no-answer"])
-		{
-			continue
-		}
-		
-		if (source_target.source.length==0) 
-		{
-			console.log("$$$$$$$$YUP")
-			source_target.source=["Customer"]
-		
-		}
-		const path = serverEngine.apiMapService.getPath(source_target.source,source_target.target)
-		
-		if (path.length==0)
-		{
-			console.log("===> No Path",)
-			
-		}
-		else
-		{
-			console.log("===>>Path",path)
-			const resp = await serverEngine.run_api(path,{CustomerID:"C0001"})
-			console.log("RESP:",JSON.stringify(resp))
-		
-		}*/
-		
-		
 	}
+		
 }
 
 main()

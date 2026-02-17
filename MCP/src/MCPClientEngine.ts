@@ -10,8 +10,8 @@ export class MCPClientEngine{
 	systemConfigurationService = new MCPSystemPromptConfigurationService(`./${SYSTEM_PROMPTS_DIR}`)
 	
 	constructor(private host:string,private model_name:string){
-			const data = fs.readFileSync(`./${SYSTEM_PROMPTS_DIR}/configuration.json`,"utf8")
-			
+			//const data = fs.readFileSync(`./${SYSTEM_PROMPTS_DIR}/configuration.json`,"utf8")
+			const data = fs.readFileSync("/Users/avrahamzilberman/Development/model-context-protocol/MCP/___system_prompts/configuration.json","utf-8")
 			this.configuration = JSON.parse(data)
 
 	}

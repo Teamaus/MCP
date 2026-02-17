@@ -5,6 +5,7 @@ import { Factory, IRequestHandler } from './factory';
 
 import { IEntity } from './simulator-services/EntityService';
 import { RegistryService } from './simulator-services/registryService';
+import { MCPClientEngine } from '../src/MCPClientEngine';
 
 
 export class RouteGenerator
@@ -47,13 +48,20 @@ export class RouteGenerator
 
 	}
 	start(){
-		
+		const model_name = "mortgage_intent_2"
+		const mcpClient = new MCPClientEngine(`http://localhost:${this.port}`,model_name)
+		mcpClient.configure_services()
 		this.app.get("/",(req: Request, res: Response) => {
 
 			const resp = "Hello API simulator Server "+this.name
 			this.loadData()
 			res.send(resp);
 		});
+		this.app.post("/mcp",async (req:Request,res:Response)=>
+		{
+			const resp = await mcpClient.api_prompt(model_name,req.body.prompt,req.body.env_contracts)
+			res.send(resp)
+		})
 		
 		
 		// Start server

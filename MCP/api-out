@@ -8,13 +8,13 @@ POST: {
   headers: { 'Content-Length': 212, 'content-type': 'application/json' }
 } {"prompt":"מה הסכום הכולל של כל המשנים של לקוח C0001\n{\"ENV_CONTRACTS\":{\"source_entities\":[\"Customer\"]}}","model":"mortgage_intent_2","stream":false,"options":{"logit_all":true}} http:
 OBJ LOG: {
-  intent: 'calculate_total_product_amount',
+  intent: 'calculate_total_payoff_amount',
   source_entities: [ 'Customer' ],
   target_entities: [ 'Product' ],
   relation_entities: [ 'Customers_Cases', 'Case', 'Product' ]
 }
 HERE>>>: {
-  intent: 'calculate_total_product_amount',
+  intent: 'calculate_total_payoff_amount',
   source_entities: [ 'Customer' ],
   target_entities: [ 'Product' ],
   relation_entities: [ 'Customers_Cases', 'Case', 'Product' ]
