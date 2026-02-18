@@ -1,0 +1,12 @@
+{
+	"from":"gemma3:27b",
+	"system":{
+		"role":"system",
+		"content": {"file":"content.json"}
+	},
+	"parameters":{
+		"temprature":0,
+		"top-p":1
+	}
+		
+}

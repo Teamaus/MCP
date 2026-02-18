@@ -51,8 +51,10 @@ export class RouteGenerator
 		const model_name = "mortgage_intent_2"
 		const mcpClient = new MCPClientEngine(`http://localhost:${this.port}`,model_name)
 		mcpClient.configure_services()
-		this.app.get("/",(req: Request, res: Response) => {
+		this.app.use(cors());
 
+		this.app.get("/",(req: Request, res: Response) => {
+			console.log("In here")
 			const resp = "Hello API simulator Server "+this.name
 			this.loadData()
 			res.send(resp);

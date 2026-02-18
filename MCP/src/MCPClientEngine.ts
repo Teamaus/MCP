@@ -46,8 +46,9 @@ export class MCPClientEngine{
 			return {"no-answer":true}
 			
 		}
-		const resp = await this.mcpServer.run_api(path,{CustomerID:"C0001"})
-
+		const dataset_resp = await this.mcpServer.run_api(path,{CustomerID:"C0001"})
+		const resp = await this.mcpServer.query_dataset("query_dataset_human",clientPrompt,dataset_resp)
+		console.log("RESP:",resp)
 		return resp
 		
 

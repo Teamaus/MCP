@@ -2,7 +2,7 @@ import { MCPClientEngine } from "./MCPClientEngine"
 import * as fs from "fs"
 
 async function configure(){
-	const mcpClient = new MCPClientEngine() 
+	const mcpClient = new MCPClientEngine("","") 
 	
 	const data = fs.readFileSync(`./___system_prompts/${process.argv[2]}.json`,"utf8")
 	const obj:{from:string,model:string,system:string} = JSON.parse(data) 
@@ -15,7 +15,7 @@ async function configure(){
 }
 async function configure_model()
 {
-	const mcpClient = new MCPClientEngine() 
+	const mcpClient = new MCPClientEngine("","") 
 	const model = process.argv[2]
 	const ret = await mcpClient.configure_model(model)
 	console.log("RET:",ret)

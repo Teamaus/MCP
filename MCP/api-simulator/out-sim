@@ -1,0 +1,63 @@
+Config: {
+  'api/shoham/customer': {
+    module: './shoham-plugins/apiService.ts',
+    class: 'Customer',
+    type: 'plugin'
+  },
+  'api/shoham/case': {
+    module: './shoham-plugins/apiService.ts',
+    class: 'Case',
+    type: 'plugin'
+  },
+  'api/shoham/product': {
+    module: './shoham-plugins/apiService.ts',
+    class: 'Product',
+    type: 'plugin'
+  },
+  'api/shoham/insurance': {
+    module: './shoham-plugins/apiService.ts',
+    class: 'Insurance',
+    type: 'plugin'
+  }
+}
+Define Meta Data Customer
+Define Meta Data Case
+Define Meta Data Product
+Define Meta Data Insurance
+Export Name: BaseHandler
+Exported obj: undefined
+Export Name: Case
+Exported obj: { entity: 'Case', params: undefined }
+Export Name: Customer
+Exported obj: { entity: 'Customer', params: undefined }
+Export Name: Insurance
+Exported obj: { entity: 'Insurance', params: undefined }
+Export Name: Product
+Exported obj: { entity: 'Product', params: undefined }
+Registry: {
+  Case: {
+    element: [Function: Case] {
+      [Symbol(Symbol.metadata)]: [Object: null prototype] {}
+    },
+    params: undefined
+  },
+  Customer: {
+    element: [Function: Customer] {
+      [Symbol(Symbol.metadata)]: [Object: null prototype] {}
+    },
+    params: undefined
+  },
+  Insurance: {
+    element: [Function: Insurance] {
+      [Symbol(Symbol.metadata)]: [Object: null prototype] {}
+    },
+    params: undefined
+  },
+  Product: {
+    element: [Function: Product] {
+      [Symbol(Symbol.metadata)]: [Object: null prototype] {}
+    },
+    params: undefined
+  }
+}
+✅ Server running at http://localhost:3003

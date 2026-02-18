@@ -42,6 +42,13 @@ export class MCPServerEngine{
 	ollamaService = new OllamaService(this.httpService)  
 	apiRunnerService = new ApiRunnerService() 
 	apiMapService = new ApiMapService() 
+	async query_dataset(modelName:string,question:string,dataset:string){
+		const input = `DATASET:${JSON.stringify(dataset)}\nQUESTION:${JSON.stringify(question)}`
+		const llmResp = await this.ollamaService.generate( input,modelName)
+		console.log("LLM RESP:",llmResp)
+		
+		return JSON.parse(llmResp).response 
+	}
 	async getSourceTargetEntities(modelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}):Promise<any>
 	{
 		const input_2=`${clientPrompt}\n${JSON.stringify(env_contracts)}`
