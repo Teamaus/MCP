@@ -61,7 +61,8 @@ export class RouteGenerator
 		});
 		this.app.post("/mcp",async (req:Request,res:Response)=>
 		{
-			const resp = await mcpClient.api_prompt(model_name,req.body.prompt,req.body.env_contracts)
+			console.log("Initial Params:",req.body.initialParams)
+			const resp = await mcpClient.api_prompt(model_name,req.body.prompt,req.body.env_contracts,req.body.initialParams)
 			res.send(resp)
 		})
 		

@@ -47,7 +47,7 @@ export class MCPServerEngine{
 		const llmResp = await this.ollamaService.generate( input,modelName)
 		console.log("LLM RESP:",llmResp)
 		
-		return JSON.parse(llmResp).response 
+		return llmResp
 	}
 	async getSourceTargetEntities(modelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}):Promise<any>
 	{

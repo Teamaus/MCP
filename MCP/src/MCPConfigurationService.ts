@@ -1,4 +1,5 @@
 import * as fs from "fs"
+import * as path from "path"
 export type system_configuration = 
 {
 	"role" :"system"|"assistant"|"user",
@@ -33,11 +34,19 @@ export class MCPSystemPromptConfigurationService
 	{
 		return this.readSystemPromptPropFile(modelName,"system_prompt.json")
 	}
-	private readSystemPromptPropFile(modelName:string,fileName:string)
-	{
-		console.log("SYSTEM PROMPT PATH:",this.systemPromptPath)
-		const data = fs.readFileSync(`${this.systemPromptPath}/${modelName}/${fileName}`,'utf-8')
-		return JSON.parse(data)
+	private readSystemPromptPropFile(modelName: string, fileName: string) {
+  		console.log("SYSTEM PROMPT PATH:", this.systemPromptPath);
+
+  		const filePath = path.join(this.systemPromptPath, modelName, fileName);
+  		let data = fs.readFileSync(filePath, "utf-8").trim();
+		const ext = path.extname(fileName).toLowerCase();
+
+  // If it's an SQL schema file
+		if (ext === ".sql") {
+			// Wrap in array brackets so it becomes valid JSON
+			data = `[${JSON.stringify(data)}]`;
+		}
+  		return JSON.parse(data);
 	}
 	public buildConfiguration(modelName:string):{[key:string]:any}
 	{

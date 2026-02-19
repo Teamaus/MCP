@@ -32,7 +32,8 @@ export class MCPClientEngine{
 		return  await serverEngine.configure(modelConfiguration) 
 		
 	}
-	async api_prompt(apiModelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}):Promise<any>
+	async api_prompt(apiModelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}
+		,initialParams={CustomerID:"C0001"}):Promise<any>
 	{
 
 		const source_target = await this.mcpServer.getSourceTargetEntities(apiModelName,clientPrompt,env_contracts)
@@ -46,7 +47,7 @@ export class MCPClientEngine{
 			return {"no-answer":true}
 			
 		}
-		const dataset_resp = await this.mcpServer.run_api(path,{CustomerID:"C0001"})
+		const dataset_resp = await this.mcpServer.run_api(path,initialParams)
 		const resp = await this.mcpServer.query_dataset("query_dataset_human",clientPrompt,dataset_resp)
 		console.log("RESP:",resp)
 		return resp

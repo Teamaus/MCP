@@ -16,9 +16,11 @@
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "http-server": "^14.1.1",
+    "node-sql-parser": "^5.4.0",
     "prompt-sync": "^4.2.0",
     "readline-sync": "^1.4.10",
     "reflect-metadata": "^0.2.2",
+    "sql.js": "^1.14.0",
     "xmldom": "^0.6.0",
     "xpath": "^0.0.34"
   },
@@ -28,6 +30,7 @@
   "devDependencies": {
     "@types/express": "^5.0.5",
     "@types/prompt-sync": "^4.2.3",
+    "@types/sql.js": "^1.4.9",
     "@types/xmldom": "^0.1.34"
   }
 }
