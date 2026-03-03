@@ -6,6 +6,7 @@ import { Factory, IRequestHandler } from './factory';
 import { IEntity } from './simulator-services/EntityService';
 import { RegistryService } from './simulator-services/registryService';
 import { MCPClientEngine } from '../src/MCPClientEngine';
+import session from 'express-session';
 
 
 export class RouteGenerator
@@ -52,7 +53,13 @@ export class RouteGenerator
 		const mcpClient = new MCPClientEngine(`http://localhost:${this.port}`,model_name)
 		mcpClient.configure_services()
 		this.app.use(cors());
-
+		this.app.use(
+  			session({
+    		secret: "my-secret",
+    		resave: false,
+    		saveUninitialized: false
+  		})
+);
 		this.app.get("/",(req: Request, res: Response) => {
 			console.log("In here")
 			const resp = "Hello API simulator Server "+this.name
@@ -62,8 +69,13 @@ export class RouteGenerator
 		this.app.post("/mcp",async (req:Request,res:Response)=>
 		{
 			console.log("Initial Params:",req.body.initialParams)
+			console.log("Req:",req.session,req.sessionID,req.sessionStore)
 			const resp = await mcpClient.api_prompt(model_name,req.body.prompt,req.body.env_contracts,req.body.initialParams)
 			res.send(resp)
+		})
+		this.app.post("/mcp/continue",async (req:Request,res:Response)=>
+		{
+			
 		})
 		
 		
