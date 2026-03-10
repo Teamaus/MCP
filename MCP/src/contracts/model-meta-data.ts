@@ -1,6 +1,6 @@
 export interface ApiMetaData{
 	api_name:string, 
-	
+	ask:string[] 
 	url:string, 
 	in_schema:ENTITY_PARAMS_SCHEMA,
 	out_schema:ENTITY_PARAMS_SCHEMA

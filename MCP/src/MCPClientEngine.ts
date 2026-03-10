@@ -48,9 +48,14 @@ export class MCPClientEngine{
 			
 		}
 		const dataset_resp = await this.mcpServer.run_api(path,initialParams)
-		const resp = await this.mcpServer.query_dataset("query_dataset_human",clientPrompt,dataset_resp)
+		console.log("DATASET_RESP",dataset_resp)
+		if (dataset_resp.type=="ask")
+		{
+			return dataset_resp
+		}
+		const resp = await this.mcpServer.query_dataset("query_dataset_human",clientPrompt,dataset_resp.resp)
 		console.log("RESP:",resp)
-		return resp
+		return {type:"answer",resp}
 		
 
 	}

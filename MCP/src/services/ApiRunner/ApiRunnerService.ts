@@ -150,7 +150,7 @@ function create_schema(rawSchema:any):ENTITY_PARAMS_SCHEMA{
 }
 export function createApiMetaData(api:any):ApiMetaData
 {
-	return {api_name:api.api_name,url:api.url,in_schema:create_schema(api.in_schema),out_schema:create_schema(api.out_schema)}
+	return {api_name:api.api_name,url:api.url,in_schema:create_schema(api.in_schema),out_schema:create_schema(api.out_schema),"ask":api.ask?api.ask:[]}
 }
 export class ApiRunnerService{
 	httpService = new HttpService() 
@@ -193,8 +193,23 @@ export class ApiRunnerService{
 			const runnerService = new ApiRunnerService() 
 			const apis:ApiMetaData[] = this.getApiMetaData(JSON.parse(raw)).map(api=>{return {...api,url:host+api.url}})	
 			this.apiCalls = apis 
+			console.log("PATH:",path)
+			console.log("RAW:",raw)
+			console.log("APICALLS:",apis)
 			return apis 
 			
+	}
+	async continue(api_list:ApiMetaData[],initialParams:any)
+	{
+		const current =  api_list.find(api=>api.api_name==initialParams.current)
+		if (current)
+		{
+			const ind = api_list.indexOf(current)
+			const runApi = api_list.slice(ind) 
+			return await this.run(runApi,initialParams)
+
+
+		}
 	}
 	async run(api_list:ApiMetaData[],initialParams:any){
 		const [first,...rest] = api_list 
@@ -204,8 +219,15 @@ export class ApiRunnerService{
 		let out_api = first
 		for (const api of rest)
 		{
+			console.log("API:",api)
 			let  params :any = this.extract_next_params(out_api,api,resp)
-
+			if(api["ask"].length>0)
+			{
+				//Here we pause to user .... user can continue with parameters 
+				console.log("PAUSE...",api)
+				const response = {"data":resp,"type":"ask",api_list,current:api.api_name,params}
+				return response
+			}
 			
 			const key = Object.keys(params)[0]
 			if (params[key].isArray)
@@ -227,7 +249,8 @@ export class ApiRunnerService{
 		}
 			out_api = api //Gives the prev api 
 		}
-		return resp 
+		
+		return {"type":"dataset","resp":resp}
 	}
 	getApiCalls(apicalls:ApiMetaData[],apiMapPath:ApiMapData[]):ApiMetaData[] 
 		{

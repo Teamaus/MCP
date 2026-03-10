@@ -1,0 +1,10 @@
+[
+  {
+    "input": "A system that manages shared resources with setup and usage phases.",
+    "output": "<alpha-sphere>\n  <phase-router>\n    <init-sector *ngIf=\"phase=='init'\">\n      <resource-calibration></resource-calibration>\n      <access-matrix></access-matrix>\n    </init-sector>\n\n    <runtime-sector *ngIf=\"phase=='active'\">\n      <allocation-engine></allocation-engine>\n\n      <interaction-panel>\n        <request-console></request-console>\n        <release-gateway></release-gateway>\n      </interaction-panel>\n\n      <status-projection>\n        <resource-map></resource-map>\n      </status-projection>\n    </runtime-sector>\n  </phase-router>\n\n  <background-cycle>\n    <availability-sync></availability-sync>\n    <load-balancer></load-balancer>\n  </background-cycle>\n</alpha-sphere>"
+  },
+  {
+    "input": "A workflow system for reviewing and approving submitted records.",
+    "output": "<delta-field>\n  <process-orchestrator>\n\n    <submission-lane *ngIf=\"stage=='submit'\">\n      <record-builder></record-builder>\n      <submission-trigger></submission-trigger>\n    </submission-lane>\n\n    <inspection-lane *ngIf=\"stage=='review'\">\n      <validation-core></validation-core>\n\n      <review-interface>\n        <annotation-panel></annotation-panel>\n        <decision-controls></decision-controls>\n      </review-interface>\n    </inspection-lane>\n\n    <resolution-lane *ngIf=\"stage=='final'\">\n      <archival-unit></archival-unit>\n      <publication-node></publication-node>\n    </resolution-lane>\n\n  </process-orchestrator>\n\n  <audit-stream>\n    <change-tracker></change-tracker>\n    <compliance-monitor></compliance-monitor>\n  </audit-stream>\n</delta-field>"
+  }
+]

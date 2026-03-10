@@ -12,7 +12,7 @@
 	"in_schema":{"CaseID":{"entity":"Case","field":"CaseID"}}
 	,"out_schema":{"Insurances":{"entity":"Insurance","field":"InsuranceID","isArray":true}}}
 	
-	,{"api_name":"get_product","url":"/api/shoham/product"
+	,{"api_name":"get_product","url":"/api/shoham/product","ask":["manual","auto"]
 	,"in_schema":{"ProductID":{"entity":"Product","field":"ProductID"}}
 	,"out_schema":{"Product":{"entity":"Product","field":"ProductID"}
 	,"ProductDetails":{"entity":"Product","field":"ProductDetaild"}}}
@@ -21,5 +21,6 @@
 	,"in_schema":{"InsuranceID":{"entity":"Insurance","field":"InsuranceID"}}
 	,"out_schema":{"InsuranceDetails":{"entity":"Insurance","field":"InsuranceDetails"}
 	,"ProductDetails":{"entity":"Product","field":"ProductDetaild"}}}
+
 
 ]
