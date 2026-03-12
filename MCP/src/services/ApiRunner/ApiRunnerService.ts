@@ -150,7 +150,7 @@ function create_schema(rawSchema:any):ENTITY_PARAMS_SCHEMA{
 }
 export function createApiMetaData(api:any):ApiMetaData
 {
-	return {api_name:api.api_name,url:api.url,in_schema:create_schema(api.in_schema),out_schema:create_schema(api.out_schema),"ask":api.ask?api.ask:[]}
+	return {api_name:api.api_name,url:api.url,in_schema:create_schema(api.in_schema),out_schema:create_schema(api.out_schema),"ask":api.ask?api.ask:[],"manual":api.manual}
 }
 export class ApiRunnerService{
 	httpService = new HttpService() 

@@ -13,6 +13,7 @@
 	,"out_schema":{"Insurances":{"entity":"Insurance","field":"InsuranceID","isArray":true}}}
 	
 	,{"api_name":"get_product","url":"/api/shoham/product","ask":["manual","auto"]
+	,"manual":{"type":"select","key_id":"ProductID","Columns":[{"key":"ProductID","header":"Products"}]}
 	,"in_schema":{"ProductID":{"entity":"Product","field":"ProductID"}}
 	,"out_schema":{"Product":{"entity":"Product","field":"ProductID"}
 	,"ProductDetails":{"entity":"Product","field":"ProductDetaild"}}}
