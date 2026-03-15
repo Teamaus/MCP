@@ -75,7 +75,12 @@ export class RouteGenerator
 		})
 		this.app.post("/mcp/continue",async (req:Request,res:Response)=>
 		{
-			
+			console.log("CONTINUE",req.body)
+			const current_api  = req.body.api_list.find((api:any)=>api.api_name==req.body.current)
+			const index = req.body.api_list.indexOf(current_api)
+			const apiCalls = req.body.api_list.slice(index)
+			const resp = await mcpClient.api_continue(req.body.client_prompt,apiCalls,req.body.params)
+			res.send(resp)
 		})
 		
 		

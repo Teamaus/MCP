@@ -80,11 +80,15 @@ export class MCPServerEngine{
 	private missing_params(params:any):any{
 		return Object.values(params).filter(v=>v=="__missing").length>0
 	}
-
-	async run_api(api_path:ApiMapData[],initial_params:any):Promise<any>{
-		const apiPathCalls = this.apiRunnerService.getApiCalls(this.apiRunnerService.apiCalls,api_path)
-		return await this.apiRunnerService.run(apiPathCalls,initial_params)
+	async continue_api(apiCalls:ApiMetaData[],initial_params:any)
+	{
+		return await this.apiRunnerService.run(apiCalls,initial_params)
 	}
+	async run_api(api_path:ApiMapData[],initial_params:any):Promise<any>{
+		const apiCalls = this.apiRunnerService.getApiCalls(this.apiRunnerService.apiCalls,api_path)
+		return await this.continue_api(apiCalls,initial_params)
+	}
+	
 	
 	async run_chain(api_arr:ApiMetaData[]):Promise<any[]>
 	{

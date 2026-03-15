@@ -1,4 +1,4 @@
-import { ModelConfiguration, ModelMetaData } from "./contracts/model-meta-data";
+import { ApiMetaData, ModelConfiguration, ModelMetaData } from "./contracts/model-meta-data";
 import { MCPSystemPromptConfigurationService } from "./MCPConfigurationService";
 import { MCPServerEngine } from "./MCPServerEngine";
 import * as fs from 'fs'
@@ -32,6 +32,23 @@ export class MCPClientEngine{
 		return  await serverEngine.configure(modelConfiguration) 
 		
 	}
+	async api_continue(client_prompt:string,apiCalls:ApiMetaData[],initialParams:any):Promise<any>
+	{
+		const data_resp =  await this.mcpServer.continue_api(apiCalls,initialParams)
+		return await this.final_response(client_prompt,data_resp)
+
+	}
+	async final_response(client_prompt:string,dataset_resp:any):Promise<any>
+	{
+		console.log("DATASET_RESP",dataset_resp)
+		if (dataset_resp.type=="ask")
+		{
+			return {...dataset_resp,client_prompt}
+		}
+		const resp = await this.mcpServer.query_dataset("query_dataset_human",client_prompt,dataset_resp.resp)
+		console.log("RESP:",resp)
+		return {type:"answer",resp}	
+	}
 	async api_prompt(apiModelName:string,clientPrompt:string,env_contracts:{"ENV_CONTRACTS":any}
 		,initialParams={CustomerID:"C0001"}):Promise<any>
 	{
@@ -49,13 +66,7 @@ export class MCPClientEngine{
 		}
 		const dataset_resp = await this.mcpServer.run_api(path,initialParams)
 		console.log("DATASET_RESP",dataset_resp)
-		if (dataset_resp.type=="ask")
-		{
-			return dataset_resp
-		}
-		const resp = await this.mcpServer.query_dataset("query_dataset_human",clientPrompt,dataset_resp.resp)
-		console.log("RESP:",resp)
-		return {type:"answer",resp}
+		return await this.final_response(clientPrompt,dataset_resp)
 		
 
 	}

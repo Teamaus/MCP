@@ -213,7 +213,7 @@ export class ApiRunnerService{
 	}
 	async run(api_list:ApiMetaData[],initialParams:any){
 		const [first,...rest] = api_list 
-
+		console.log("First API:",first)
 		let  resp = await this.execute(first,initialParams)
 		
 		let out_api = first
